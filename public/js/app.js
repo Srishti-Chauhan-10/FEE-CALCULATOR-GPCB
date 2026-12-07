@@ -1090,3 +1090,7 @@ init();
 
 
 
+
+if (new URLSearchParams(window.location.search).get('from') === 'admin') {
+  document.getElementById('back-to-admin-link')?.removeAttribute('hidden');
+}
