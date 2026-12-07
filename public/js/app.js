@@ -1095,3 +1095,16 @@ if (new URLSearchParams(window.location.search).get('from') === 'admin') {
   const backLink = document.getElementById('back-to-admin-link');
   if (backLink) backLink.style.display = 'inline-flex';
 }
+
+document.getElementById('copy-summary-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('copy-summary-btn');
+  const amount = document.getElementById('sum-final-amount')?.textContent || '';
+  const formula = document.getElementById('sum-formula')?.textContent || '';
+  const text = `GPCB Consent Fee Summary\nFinal Payable: ${amount}\n${formula}`.trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1800);
+  } catch {}
+});

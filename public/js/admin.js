@@ -124,6 +124,24 @@ async function loadOverview() {
     <div class="stat-card"><div class="stat-label">Last Excel Sync</div><div class="stat-value" style="font-size:0.95rem">${syncText}</div></div>
   `;
 
+  const chart = document.getElementById('sectorChart');
+  if (chart) {
+    const sectors = stats.bySector || [];
+    const maxCount = Math.max(1, ...sectors.map((s) => Number(s.count || 0)));
+    chart.innerHTML = sectors.length
+      ? sectors
+          .map((s) => {
+            const pct = Math.round((Number(s.count || 0) / maxCount) * 100);
+            return `<div class="sector-bar-row">
+              <span>${s.sector_name}</span>
+              <div class="sector-bar-track"><div class="sector-bar-fill" style="width:${pct}%"></div></div>
+              <span style="text-align:right;font-weight:600">${s.count} apps</span>
+            </div>`;
+          })
+          .join('')
+      : '<p class="muted">No applications yet.</p>';
+  }
+
   const tbody = document.getElementById('recentAppsBody');
   tbody.innerHTML = (stats.recentApplications || [])
     .map(
@@ -143,13 +161,15 @@ async function loadApplications() {
   const sector = document.getElementById('sectorFilter').value;
   const search = document.getElementById('searchInput').value;
   const status = document.getElementById('statusFilter').value;
+  const dateFrom = document.getElementById('dateFromFilter')?.value || '';
+  const dateTo = document.getElementById('dateToFilter')?.value || '';
 
   const exportBtn = document.getElementById('exportSectorBtn');
   exportBtn.href = sector
     ? `/api/admin/excel/download?sector=${encodeURIComponent(sector)}`
     : '/api/admin/excel/download';
 
-  const params = new URLSearchParams({ sector, search, status });
+  const params = new URLSearchParams({ sector, search, status, dateFrom, dateTo });
   const data = await apiFetch(`/api/admin/applications?${params.toString()}`);
 
   const thead = document.getElementById('appsTableHead');
@@ -223,6 +243,8 @@ window.deleteApp = async (id, uid) => {
 document.getElementById('refreshAppsBtn').addEventListener('click', loadApplications);
 document.getElementById('sectorFilter').addEventListener('change', loadApplications);
 document.getElementById('statusFilter').addEventListener('change', loadApplications);
+document.getElementById('dateFromFilter')?.addEventListener('change', loadApplications);
+document.getElementById('dateToFilter')?.addEventListener('change', loadApplications);
 document.getElementById('searchInput').addEventListener('input', loadApplications);
 
 async function loadExcelStatus() {
