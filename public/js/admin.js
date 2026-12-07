@@ -179,6 +179,14 @@ async function loadApplications() {
       ? `<button class="btn-danger-sm" onclick="deleteApp('${a.id}', '${a.application_uid}')">Delete</button>`
       : 'View';
 
+  const statusSelect = (a) => `
+    <select class="status-pill status-${a.status.toLowerCase()}" onchange="updateAppStatus('${a.id}', this.value)" style="border:none;cursor:pointer;">
+      <option value="SUBMITTED" ${a.status === 'SUBMITTED' ? 'selected' : ''}>SUBMITTED</option>
+      <option value="UNDER_REVIEW" ${a.status === 'UNDER_REVIEW' ? 'selected' : ''}>UNDER_REVIEW</option>
+      <option value="APPROVED" ${a.status === 'APPROVED' ? 'selected' : ''}>APPROVED</option>
+      <option value="REJECTED" ${a.status === 'REJECTED' ? 'selected' : ''}>REJECTED</option>
+    </select>`;
+
   if (!sector) {
     thead.innerHTML = `<tr>
       <th>Application ID</th><th>Sector</th><th>Type</th><th>Final Fee (INR)</th><th>Status</th><th>Submitted</th><th>Actions</th>
@@ -190,7 +198,7 @@ async function loadApplications() {
           <td>${a.sector_name}</td>
           <td>${a.consent_type}</td>
           <td>₹ ${Number(a.final_fee).toLocaleString('en-IN')}</td>
-          <td>${a.status}</td>
+          <td>${statusSelect(a)}</td>
           <td>${new Date(a.submission_date).toLocaleDateString()}</td>
           <td>${actBtn(a)}</td>
         </tr>`
@@ -323,3 +331,11 @@ async function loadAuditLogs() {
 }
 
 checkSession();
+
+window.updateAppStatus = async (id, status) => {
+  await apiFetch(`/api/admin/applications/${id}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+  loadApplications();
+};

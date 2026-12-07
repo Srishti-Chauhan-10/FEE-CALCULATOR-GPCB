@@ -246,6 +246,22 @@ export async function handleRequest(req, res) {
         return;
       }
 
+      const statusMatch = url.pathname.match(/^\/api\/admin\/applications\/([0-9a-f-]{36})\/status$/i);
+      if (statusMatch && req.method === 'PATCH') {
+        const body = await readJsonBody(req);
+        const allowed = ['SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'];
+        if (!allowed.includes(body.status)) {
+          return sendJson(res, 400, { ok: false, error: 'Invalid status.' });
+        }
+        const { getPool } = await import('./src/db/pool.js');
+        await getPool().query(
+          `UPDATE applications SET status = $1, updated_at = NOW(), modified_by = $2 WHERE id = $3`,
+          [body.status, user.id, statusMatch[1]]
+        );
+        runExcelSync().catch(() => {});
+        return sendJson(res, 200, { ok: true });
+      }
+
       const appMatch = url.pathname.match(/^\/api\/admin\/applications\/([0-9a-f-]{36})$/i);
       if (appMatch) {
         const appId = appMatch[1];
@@ -502,6 +518,22 @@ export async function handleRequest(req, res) {
         runExcelSync().catch(() => {});
         sendJson(res, 201, { ok: true, application: outcome.application });
         return;
+      }
+
+      const statusMatch = url.pathname.match(/^\/api\/admin\/applications\/([0-9a-f-]{36})\/status$/i);
+      if (statusMatch && req.method === 'PATCH') {
+        const body = await readJsonBody(req);
+        const allowed = ['SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'];
+        if (!allowed.includes(body.status)) {
+          return sendJson(res, 400, { ok: false, error: 'Invalid status.' });
+        }
+        const { getPool } = await import('./src/db/pool.js');
+        await getPool().query(
+          `UPDATE applications SET status = $1, updated_at = NOW(), modified_by = $2 WHERE id = $3`,
+          [body.status, user.id, statusMatch[1]]
+        );
+        runExcelSync().catch(() => {});
+        return sendJson(res, 200, { ok: true });
       }
 
       const appMatch = url.pathname.match(/^\/api\/admin\/applications\/([0-9a-f-]{36})$/i);
