@@ -159,7 +159,6 @@ async function loadOverview() {
 
 async function loadApplications() {
   const sector = document.getElementById('sectorFilter').value;
-  const search = document.getElementById('searchInput').value;
   const dateFrom = document.getElementById('dateFromFilter')?.value || '';
   const dateTo = document.getElementById('dateToFilter')?.value || '';
 
@@ -168,7 +167,7 @@ async function loadApplications() {
     ? `/api/admin/excel/download?sector=${encodeURIComponent(sector)}`
     : '/api/admin/excel/download';
 
-  const params = new URLSearchParams({ sector, search, dateFrom, dateTo });
+  const params = new URLSearchParams({ sector, dateFrom, dateTo });
   const data = await apiFetch(`/api/admin/applications?${params.toString()}`);
 
   const thead = document.getElementById('appsTableHead');
@@ -242,7 +241,6 @@ document.getElementById('refreshAppsBtn').addEventListener('click', loadApplicat
 document.getElementById('sectorFilter').addEventListener('change', loadApplications);
 document.getElementById('dateFromFilter')?.addEventListener('change', loadApplications);
 document.getElementById('dateToFilter')?.addEventListener('change', loadApplications);
-document.getElementById('searchInput').addEventListener('input', loadApplications);
 
 async function loadExcelStatus() {
   const s = await apiFetch('/api/admin/excel/status');
