@@ -160,7 +160,6 @@ async function loadOverview() {
 async function loadApplications() {
   const sector = document.getElementById('sectorFilter').value;
   const search = document.getElementById('searchInput').value;
-  const status = document.getElementById('statusFilter').value;
   const dateFrom = document.getElementById('dateFromFilter')?.value || '';
   const dateTo = document.getElementById('dateToFilter')?.value || '';
 
@@ -169,7 +168,7 @@ async function loadApplications() {
     ? `/api/admin/excel/download?sector=${encodeURIComponent(sector)}`
     : '/api/admin/excel/download';
 
-  const params = new URLSearchParams({ sector, search, status, dateFrom, dateTo });
+  const params = new URLSearchParams({ sector, search, dateFrom, dateTo });
   const data = await apiFetch(`/api/admin/applications?${params.toString()}`);
 
   const thead = document.getElementById('appsTableHead');
@@ -179,17 +178,9 @@ async function loadApplications() {
       ? `<button class="btn-danger-sm" onclick="deleteApp('${a.id}', '${a.application_uid}')">Delete</button>`
       : 'View';
 
-  const statusSelect = (a) => `
-    <select class="status-pill status-${a.status.toLowerCase()}" onchange="updateAppStatus('${a.id}', this.value)" style="border:none;cursor:pointer;">
-      <option value="SUBMITTED" ${a.status === 'SUBMITTED' ? 'selected' : ''}>SUBMITTED</option>
-      <option value="UNDER_REVIEW" ${a.status === 'UNDER_REVIEW' ? 'selected' : ''}>UNDER_REVIEW</option>
-      <option value="APPROVED" ${a.status === 'APPROVED' ? 'selected' : ''}>APPROVED</option>
-      <option value="REJECTED" ${a.status === 'REJECTED' ? 'selected' : ''}>REJECTED</option>
-    </select>`;
-
   if (!sector) {
     thead.innerHTML = `<tr>
-      <th>Application ID</th><th>Sector</th><th>Type</th><th>Final Fee (INR)</th><th>Status</th><th>Submitted</th><th>Actions</th>
+      <th>Application ID</th><th>Sector</th><th>Type</th><th>Final Fee (INR)</th><th>Submitted</th><th>Actions</th>
     </tr>`;
     tbody.innerHTML = data.items
       .map(
@@ -198,7 +189,6 @@ async function loadApplications() {
           <td>${a.sector_name}</td>
           <td>${a.consent_type}</td>
           <td>₹ ${Number(a.final_fee).toLocaleString('en-IN')}</td>
-          <td>${statusSelect(a)}</td>
           <td>${new Date(a.submission_date).toLocaleDateString()}</td>
           <td>${actBtn(a)}</td>
         </tr>`
@@ -250,7 +240,6 @@ window.deleteApp = async (id, uid) => {
 
 document.getElementById('refreshAppsBtn').addEventListener('click', loadApplications);
 document.getElementById('sectorFilter').addEventListener('change', loadApplications);
-document.getElementById('statusFilter').addEventListener('change', loadApplications);
 document.getElementById('dateFromFilter')?.addEventListener('change', loadApplications);
 document.getElementById('dateToFilter')?.addEventListener('change', loadApplications);
 document.getElementById('searchInput').addEventListener('input', loadApplications);
