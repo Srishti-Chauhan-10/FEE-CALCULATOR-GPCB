@@ -1,0 +1,27 @@
+{
+  "name": "gpcb-mini-consent-fee-calculator",
+  "version": "1.0.0",
+  "description": "GPCB Mini Consent Fee Calculator for DG Set establishments (CTE / CTO under Water & Air Acts)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "pg": "^8.13.3"
+  },
+  "keywords": [
+    "gpcb",
+    "cpcb",
+    "ucams",
+    "consent-fee-calculator",
+    "cte",
+    "cto"
+  ],
+  "license": "MIT"
+}

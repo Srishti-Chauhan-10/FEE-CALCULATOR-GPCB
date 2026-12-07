@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-sector="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State Discount | GPCB Consent Fee Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path class="wave-a" d="M0 120C240 60 480 180 720 120S1200 60 1440 120V240H0Z" />
+      <path class="wave-b" d="M0 158C300 104 520 206 800 156S1250 114 1440 164V240H0Z" />
+      <path class="wave-c" d="M0 196C260 160 560 226 860 190S1260 168 1440 200V240H0Z" />
+      <path class="wave-line" d="M0 120C240 60 480 180 720 120S1200 60 1440 120" />
+      <path class="wave-line" d="M0 158C300 104 520 206 800 156S1250 114 1440 164" />
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-emblem">
+          <span class="brand-logo" role="img" aria-label="Gujarat Pollution Control Board logo"></span>
+        </span>
+        <div class="brand-text">
+          <span class="brand-org">GUJARAT POLLUTION CONTROL BOARD</span>
+          <span class="brand-portal">Environmental Compliance • State Discount Settings</span>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Main">
+        <a href="/" class="topbar-link">← Fee Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <div class="container">
+      <section class="card discount-card" aria-labelledby="discount-heading">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title" id="discount-heading">State Discount</h1>
+            <p class="card-description">
+              The State Discount (%) is applied to the subtotal of each sector's consent fee.
+              Every sector starts at its default discount (currently 0%); an administrator can change
+              the percentage below, and the calculator uses the new value straight away.
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-auth hidden" id="admin-auth">
+          <label for="admin-password" class="form-label">Admin password</label>
+          <input type="password" id="admin-password" class="form-control" autocomplete="current-password" placeholder="Enter admin password to edit" />
+        </div>
+
+        <div class="table-responsive">
+          <table class="breakup-table discount-table">
+            <thead>
+              <tr>
+                <th>Type of Activity</th>
+                <th class="text-right">Default</th>
+                <th>State Discount (%)</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="discount-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="discount-status" id="discount-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Environmental Compliance | GPCB Fee Estimation Tool</p>
+      <p class="footer-disclaimer">
+        Changes apply to all new fee calculations. Final fees are subject to official GPCB verification.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/discounts.js"></script>
+</body>
+</html>

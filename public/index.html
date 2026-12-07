@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-sector="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consent Fee Calculator | GPCB Environmental Compliance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <!-- Decorative environmental / aquatic background (purely visual) -->
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-waves" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path class="wave-a" d="M0 120C240 60 480 180 720 120S1200 60 1440 120V240H0Z" />
+      <path class="wave-b" d="M0 158C300 104 520 206 800 156S1250 114 1440 164V240H0Z" />
+      <path class="wave-c" d="M0 196C260 160 560 226 860 190S1260 168 1440 200V240H0Z" />
+      <path class="wave-line" d="M0 120C240 60 480 180 720 120S1200 60 1440 120" />
+      <path class="wave-line" d="M0 158C300 104 520 206 800 156S1250 114 1440 164" />
+    </svg>
+  </div>
+
+  <!-- Top EcoGov Header Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-emblem">
+          <span class="brand-logo" role="img" aria-label="Gujarat Pollution Control Board logo"></span>
+        </span>
+        <div class="brand-text">
+          <span class="brand-org">GUJARAT POLLUTION CONTROL BOARD</span>
+          <span class="brand-portal">Environmental Compliance • Mini Consent Fee Estimator</span>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Main">
+        <a href="/discounts.html" class="topbar-link">State Discount</a>
+      </nav>
+      <div class="topbar-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="sector-badge-text">UCAMS DG-Set Schedule</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <div class="container">
+      <!-- Hero Banner (dark forest theme, split layout with original GPCB building photo) -->
+      <section class="hero-card" aria-label="Calculator Overview">
+        <div class="hero-bg-layer" aria-hidden="true">
+          <img
+            src="/assets/gpcb-building-hd.jpg"
+            srcset="/assets/gpcb-building.jpg 764w, /assets/gpcb-building-hd.jpg 1528w"
+            sizes="(max-width: 780px) 100vw, 560px"
+            width="1528"
+            height="802"
+            alt=""
+            class="hero-bg-image"
+          />
+        </div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <svg class="shield-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Gujarat Pollution Control Board • Paryavaran Bhavan</span>
+          </div>
+          <h1 class="hero-title">Consent Fee <span class="hero-title-accent">Calculator</span></h1>
+          <p class="hero-subtitle">Estimate your consent fees quickly and accurately.</p>
+          <div class="hero-cta">
+            <a href="#calculator-section" class="hero-btn hero-btn-solid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+                <line x1="8.5" y1="7" x2="15.5" y2="7" />
+                <line x1="8.5" y1="12" x2="8.6" y2="12" /><line x1="12" y1="12" x2="12.1" y2="12" /><line x1="15.4" y1="12" x2="15.5" y2="12" />
+                <line x1="8.5" y1="16" x2="8.6" y2="16" /><line x1="12" y1="16" x2="12.1" y2="16" /><line x1="15.4" y1="16" x2="15.5" y2="16" />
+              </svg>
+              Calculate Your Fee
+            </a>
+            <a href="#fee-breakup-section" class="hero-btn hero-btn-light">
+              View Fee Breakup
+              <span class="hero-btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
+              </span>
+            </a>
+          </div>
+          <div class="hero-note">
+          <span class="hero-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z" /><circle cx="12" cy="9.5" r="2.6" /></svg>
+          </span>
+          <address class="hero-note-text">
+            <span class="hero-note-label">GPCB Location</span>
+            <span>Udyog Bhavan, Sector-11, GH-4, Gandhinagar</span>
+          </address>
+        </div>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 90V52C180 4 360 4 560 38s400 52 620 22c110-15 200-33 260-52v82H0Z" />
+        </svg>
+      </section>
+
+      <!-- Main Calculator Input Card -->
+      <section class="card calculator-card" id="calculator-section" aria-labelledby="form-heading">
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="form-heading">Application Parameters</h2>
+            <p class="card-description" id="form-description">
+              Enter your DG Set capacity, consent type, validity duration, and applicable environmental acts.
+            </p>
+          </div>
+          <span class="required-legend"><span class="req-star">*</span> Mandatory fields</span>
+        </div>
+
+        <form id="fee-calculator-form" novalidate>
+          <div class="form-grid">
+            <!-- Field 1: Type of Activity -->
+            <div class="form-group" data-field="activityType">
+              <label for="activityType" class="form-label">
+                Type of Activity <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="activityType" name="activityType" class="form-control" required aria-describedby="error-activityType">
+                  <option value="">Select Type</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="error-activityType" role="alert"></p>
+            </div>
+
+            <!-- Field 2: Select Consent Type / Authorisation -->
+            <div class="form-group" data-field="consentType">
+              <label for="consentType" class="form-label">
+                Select Consent Type / Authorisation <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="consentType" name="consentType" class="form-control" required aria-describedby="error-consentType">
+                  <option value="">Select an Option</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="error-consentType" role="alert"></p>
+            </div>
+
+            <!-- Field 3: Rating of D.G. Set (KVA) -->
+            <div class="form-group" data-field="dgRatingKva">
+              <label for="dgRatingKva" class="form-label">
+                Rating of D.G. Set (KVA) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="unit-input-group">
+                <input
+                  type="number"
+                  id="dgRatingKva"
+                  name="dgRatingKva"
+                  class="form-control unit-input"
+                  min="0.01"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Enter DG Set capacity (e.g. 600)"
+                  required
+                  aria-describedby="error-dgRatingKva"
+                />
+                <span class="unit-badge">KVA</span>
+              </div>
+              <p class="field-error" id="error-dgRatingKva" role="alert"></p>
+            </div>
+
+            <!-- Field 3a: Mineral (Mining Projects only; hidden for the other sectors) -->
+            <div class="form-group hidden" data-field="mineral">
+              <label for="mineral" class="form-label">
+                Mineral <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="mineral" name="mineral" class="form-control" aria-describedby="error-mineral">
+                  <option value="">Select Mineral</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="error-mineral" role="alert"></p>
+            </div>
+
+            <!-- Field 3b: Leasehold Area (Aqua Culture and Mining Projects only; hidden for the other sectors) -->
+            <div class="form-group hidden" data-field="leaseholdArea">
+              <label for="leaseholdArea" class="form-label">
+                Leasehold Area (in hectares) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="unit-input-group">
+                <input
+                  type="number"
+                  id="leaseholdArea"
+                  name="leaseholdArea"
+                  class="form-control unit-input"
+                  min="0.01"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Enter leasehold area (e.g. 12.5)"
+                  aria-describedby="error-leaseholdArea"
+                />
+                <span class="unit-badge">HA</span>
+              </div>
+              <p class="field-error" id="error-leaseholdArea" role="alert"></p>
+            </div>
+
+            <!-- Field 3c: Type of Pulping (Coffee Pulping Activities only; hidden for the other sectors) -->
+            <div class="form-group hidden" data-field="pulpingType">
+              <label for="pulpingType" class="form-label">
+                Type of Pulping <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="pulpingType" name="pulpingType" class="form-control" aria-describedby="error-pulpingType">
+                  <option value="">Select Type of Pulping</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="error-pulpingType" role="alert"></p>
+            </div>
+
+            <!-- Field 3d: Consented Capacity (Mining Projects only; hidden for the other sectors) -->
+            <div class="form-group hidden" data-field="consentedCapacity">
+              <label for="consentedCapacity" class="form-label">
+                Consented Capacity (CC) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="unit-input-group">
+                <input
+                  type="number"
+                  id="consentedCapacity"
+                  name="consentedCapacity"
+                  class="form-control unit-input"
+                  min="0.01"
+                  step="any"
+                  inputmode="decimal"
+                  placeholder="Enter capacity in tonnes per annum (e.g. 50000)"
+                  aria-describedby="error-consentedCapacity"
+                />
+                <span class="unit-badge">T/A</span>
+              </div>
+              <p class="field-error" id="error-consentedCapacity" role="alert"></p>
+            </div>
+
+            <!-- Field 3e: Type of Mining Factor (Mining Projects only; hidden for the other sectors) -->
+            <div class="form-group hidden" data-field="miningType">
+              <label for="miningType" class="form-label">
+                Type of Mining (TMF) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="miningType" name="miningType" class="form-control" aria-describedby="error-miningType">
+                  <option value="">Select Type of Mining</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="error-miningType" role="alert"></p>
+            </div>
+
+            <!-- Field 4: Number of Years Applied For -->
+            <div class="form-group" data-field="years">
+              <label for="years" class="form-label">
+                Number of Years Applied For <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="number"
+                id="years"
+                name="years"
+                class="form-control"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="Enter number of years (e.g. 5)"
+                required
+                aria-describedby="error-years"
+              />
+              <p class="field-error" id="error-years" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- Separate Consent Required Under Section -->
+          <div class="acts-section" data-field="acts">
+            <div class="acts-header">
+              <h3 class="acts-title">
+                Consent Required Under <span class="req-star" aria-hidden="true">*</span>
+              </h3>
+              <p class="acts-subtitle">
+                Select Water Act, Air Act, or both. Selecting both Acts applies a 2× fee multiplier.
+              </p>
+            </div>
+
+            <div class="acts-grid" id="acts-checkboxes">
+              <label class="act-card" for="act-water">
+                <input type="checkbox" id="act-water" name="waterAct" class="act-input" />
+                <span class="act-checkbox-ui" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                  </svg>
+                </span>
+                <span class="act-details">
+                  <span class="act-name">Water Act</span>
+                  <span class="act-desc">Water (Prevention &amp; Control of Pollution) Act, 1974</span>
+                </span>
+              </label>
+
+              <label class="act-card" for="act-air">
+                <input type="checkbox" id="act-air" name="airAct" class="act-input" />
+                <span class="act-checkbox-ui" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                  </svg>
+                </span>
+                <span class="act-details">
+                  <span class="act-name">Air Act</span>
+                  <span class="act-desc">Air (Prevention &amp; Control of Pollution) Act, 1981</span>
+                </span>
+              </label>
+            </div>
+
+            <p class="field-error" id="error-acts" role="alert"></p>
+          </div>
+
+          <!-- Collapsible Annual CF Reference Schedule -->
+          <details class="slab-reference">
+            <summary class="slab-summary">
+              <span id="slab-summary-text">View Annual Consent Fee (CF) Schedule for D.G. Set</span>
+              <svg class="slab-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </summary>
+            <div class="slab-table-wrap">
+              <table class="slab-table">
+                <thead>
+                  <tr>
+                    <th id="slab-th-label">DG Set Rating</th>
+                    <th class="text-right" id="slab-th-value">Annual CF</th>
+                  </tr>
+                </thead>
+                <tbody id="slab-reference-body"></tbody>
+              </table>
+              <p class="slab-note" id="slab-note">
+                <strong>Formulas:</strong> CTE Fee = 2 × CF (not multiplied by years) • CTO Fee = CF × Number of Years Applied For • Both Acts = 2× Multiplier.
+              </p>
+            </div>
+          </details>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="calculate-btn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+              </svg>
+              CALCULATE FEE
+            </button>
+            <button type="button" class="btn btn-secondary" id="form-reset-btn">
+              Reset
+            </button>
+          </div>
+          <p class="form-dirty-notice hidden" id="dirty-notice" role="status">
+            Inputs have changed. Click <strong>CALCULATE FEE</strong> or <strong>Recalculate</strong> to update the fee breakup and summary.
+          </p>
+        </form>
+      </section>
+
+      <!-- Fee Breakup Card (Immediately Below Input Section) -->
+      <section class="card breakup-card" id="fee-breakup-section" aria-labelledby="breakup-heading">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="breakup-heading">Fee Breakup</h2>
+            <p class="card-description">Itemized calculation breakdown based on DG Set rating, consent type, and selected Acts.</p>
+          </div>
+          <span class="status-pill pending" id="breakup-status-pill">Awaiting Calculation</span>
+        </div>
+
+        <div id="breakup-empty-state" class="breakup-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="10" x2="16" y2="10" />
+            <line x1="8" y1="14" x2="12" y2="14" />
+          </svg>
+          <p>Complete the form above and click <strong>CALCULATE FEE</strong> to generate the Fee Breakup.</p>
+        </div>
+
+        <div id="breakup-table-container" class="table-responsive hidden">
+          <table class="breakup-table">
+            <thead>
+              <tr>
+                <th>Fee Component</th>
+                <th class="text-right">Amount (INR)</th>
+              </tr>
+            </thead>
+            <tbody id="breakup-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Data Visualization Graph Card (Displayed After Calculation) -->
+      <section class="card visualization-card hidden" id="fee-visualization-section" aria-labelledby="viz-heading">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="viz-heading">Fee &amp; Slab Data Visualization</h2>
+            <p class="card-description">Visual breakdown of calculated fee components and DG Set KVA rating tier comparison.</p>
+          </div>
+          <span class="status-pill calculated" id="viz-badge">Live Chart</span>
+        </div>
+
+        <div class="viz-grid">
+          <div class="viz-panel">
+            <div class="viz-panel-header">
+              <h3 class="viz-panel-title">Fee Component Breakdown</h3>
+              <span class="viz-panel-sub" id="viz-comp-subtitle">INR (₹)</span>
+            </div>
+            <div class="viz-chart-container" id="viz-composition-chart"></div>
+          </div>
+
+          <div class="viz-panel">
+            <div class="viz-panel-header">
+              <h3 class="viz-panel-title" id="viz-slab-title">Annual CF by DG Set Rating Tier</h3>
+              <span class="viz-panel-sub" id="viz-slab-subtitle">Active tier highlighted</span>
+            </div>
+            <div class="viz-chart-container" id="viz-slab-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consent Fee Summary Card (Displayed After Calculation) -->
+      <section class="card summary-card hidden" id="fee-summary-section" aria-labelledby="summary-heading" aria-live="polite">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="summary-heading">Consent Fee Summary</h2>
+            <p class="card-description">Verified fee summary for your selected DG Set application parameters.</p>
+          </div>
+          <span class="status-pill calculated">Calculated</span>
+        </div>
+
+        <div class="summary-grid" id="summary-details-grid">
+          <div class="summary-item">
+            <span class="summary-label">Type of Activity</span>
+            <span class="summary-value" id="sum-activity">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Consent Type</span>
+            <span class="summary-value" id="sum-consent-type">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label" id="sum-dg-label">DG Set Rating</span>
+            <span class="summary-value" id="sum-dg-rating">—</span>
+          </div>
+          <div class="summary-item summary-item-wide hidden" id="sum-mining-item">
+            <span class="summary-label">Mining Parameters</span>
+            <span class="summary-value" id="sum-mining">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Annual Consent Fee</span>
+            <span class="summary-value" id="sum-annual-cf">—</span>
+          </div>
+          <div class="summary-item" id="sum-years-item">
+            <span class="summary-label">Number of Years Applied</span>
+            <span class="summary-value" id="sum-years">—</span>
+          </div>
+          <div class="summary-item" id="sum-acts-item">
+            <span class="summary-label">Selected Acts</span>
+            <span class="summary-value" id="sum-acts">—</span>
+          </div>
+          <div class="summary-item summary-item-wide">
+            <span class="summary-label">CTE / CTO Calculation</span>
+            <span class="summary-value" id="sum-calculation">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Subtotal</span>
+            <span class="summary-value" id="sum-subtotal">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">State Discount</span>
+            <span class="summary-value" id="sum-state-discount">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Discounted Amount (Price Reduced)</span>
+            <span class="summary-value" id="sum-discount-amount">—</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Final Payable After State Discount</span>
+            <span class="summary-value" id="sum-after-discount">—</span>
+          </div>
+        </div>
+
+        <div class="payable-banner">
+          <div class="payable-left">
+            <span class="payable-label">Final Payable Consent Fees After State Discount</span>
+            <p class="payable-explanation" id="sum-explanation">—</p>
+          </div>
+          <div class="payable-amount" id="sum-final-amount">₹0</div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" id="download-summary-btn">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
+              <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
+            </svg>
+            Download Summary (PDF)
+          </button>
+          <button type="button" class="btn btn-outline-forest" id="recalculate-btn">
+            Recalculate
+          </button>
+          <button type="button" class="btn btn-secondary" id="summary-reset-btn">
+            Reset
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Environmental Compliance | GPCB Fee Estimation Tool</p>
+      <p class="footer-disclaimer">
+        This calculator provides an estimated fee based on the supplied calculation rules. Final fees are subject to official GPCB verification.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
