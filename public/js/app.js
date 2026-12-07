@@ -1087,12 +1087,4 @@ init();
 
 
 
-fetch('/api/auth/me')
-  .then((r) => r.json())
-  .then((data) => {
-    if (data?.authenticated) {
-      document.getElementById('admin-topbar-link')?.removeAttribute('hidden');
-      document.getElementById('admin-summary-link')?.removeAttribute('hidden');
-    }
-  })
-  .catch(() => {});
+
