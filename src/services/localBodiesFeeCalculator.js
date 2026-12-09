@@ -125,6 +125,8 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
         consentCalculationText,
         fullFormulaExplanation: `${consentTypeObj.shortCode} Fee (${consentCalculationText}) [${selectedActsLabel}] = ${formatINR(subtotal)}`,
         subtotal,
+        minCpcbFee: isCte ? 20000 : null,
+        minGpcbFee: isCte ? 2500 : null,
         ...discountSummaryFields(
           subtotal,
           `${consentTypeObj.shortCode} Fee (${consentCalculationText}) [${selectedActsLabel}] = ${formatINR(subtotal)}`,

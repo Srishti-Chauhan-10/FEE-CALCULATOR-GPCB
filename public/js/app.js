@@ -924,6 +924,22 @@ function renderSummary(result) {
     ? `CF: ${summary.annualFeeFormulaText}; ${summary.consentCalculationText}`
     : summary.consentCalculationText;
   elements.sumSubtotal.textContent = summary.formatted.subtotal;
+  const minCpcbItem = document.getElementById('sum-min-cpcb-item');
+  const minGpcbItem = document.getElementById('sum-min-gpcb-item');
+  if (minCpcbItem && minGpcbItem) {
+    if (summary.minCpcbFee) {
+      document.getElementById('sum-min-cpcb').textContent = `₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}`;
+      minCpcbItem.style.display = '';
+    } else {
+      minCpcbItem.style.display = 'none';
+    }
+    if (summary.minGpcbFee) {
+      document.getElementById('sum-min-gpcb').textContent = `₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}`;
+      minGpcbItem.style.display = '';
+    } else {
+      minGpcbItem.style.display = 'none';
+    }
+  }
   elements.sumStateDiscount.textContent = summary.formatted.stateDiscount;
   elements.sumDiscountAmount.textContent = summary.formatted.discountAmount;
   elements.sumAfterDiscount.textContent = summary.formatted.finalPayableFee;

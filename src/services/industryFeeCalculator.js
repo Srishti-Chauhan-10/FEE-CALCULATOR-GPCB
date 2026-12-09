@@ -143,6 +143,8 @@ export function calculateIndustryFee(input = {}, options = {}) {
         consentCalculationText,
         fullFormulaExplanation: `${consentTypeObj.shortCode} Fee (${consentCalculationText}) × ${actMultiplier} (${selectedActsLabel}) = ${formatINR(subtotal)}`,
         subtotal,
+        minCpcbFee: minCpcbMap[category.id],
+        minGpcbFee: minGpcbMap[category.id],
         ...discountSummaryFields(
           subtotal,
           `${consentTypeObj.shortCode} Fee (${consentCalculationText}) × ${actMultiplier} (${selectedActsLabel}) = ${formatINR(subtotal)}`,
