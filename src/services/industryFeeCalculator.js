@@ -77,13 +77,24 @@ export function calculateIndustryFee(input = {}, options = {}) {
   const actMultiplier = (waterAct ? 1 : 0) + (airAct ? 1 : 0);
   const waterActFee = waterAct ? calculatedConsentFee : null;
   const airActFee = airAct ? calculatedConsentFee : null;
-  const subtotal = roundToTwoDecimals(calculatedConsentFee * actMultiplier);
+  const rawSubtotal = roundToTwoDecimals(calculatedConsentFee * actMultiplier);
+  const minCpcbMap = isCte
+    ? { green: 20000, orange: 30000, red: 40000 }
+    : { green: 10000 * parsedYears, orange: 15000 * parsedYears, red: 20000 * parsedYears };
+  const subtotal = Math.max(rawSubtotal, minCpcbMap[category.id]);
 
   const pdfDiscountPercent = isCte ? slab.cteDiscount[category.id] : slab.ccaDiscount[category.id];
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : pdfDiscountPercent;
   const discount = applyStateDiscount(subtotal, INDUSTRY_ACTIVITY, { discountPercent });
+  const minGpcbMap = isCte
+    ? { green: 2500, orange: 2500, red: 2500 }
+    : { green: 6875 * parsedYears, orange: 9750 * parsedYears, red: 12500 * parsedYears };
+  if (discount.finalPayableFee < minGpcbMap[category.id]) {
+    discount.finalPayableFee = minGpcbMap[category.id];
+    discount.discountAmount = roundToTwoDecimals(subtotal - discount.finalPayableFee);
+  }
 
   const selectedActsLabel = waterAct && airAct ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);

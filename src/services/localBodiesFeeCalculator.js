@@ -66,14 +66,19 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
     : slab.singleAct[projObj.id];
 
   const isCte = consentTypeObj.shortCode === 'CTE';
-  const subtotal = isCte
+  const rawSubtotal = isCte
     ? roundToTwoDecimals(2 * annualConsentFee)
     : roundToTwoDecimals(annualConsentFee * parsedYears);
+  const subtotal = isCte ? Math.max(rawSubtotal, 20000) : rawSubtotal;
 
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : slab.discount[projObj.id];
   const discount = applyStateDiscount(subtotal, LOCAL_BODIES_ACTIVITY, { discountPercent });
+  if (isCte && discount.finalPayableFee < 2500) {
+    discount.finalPayableFee = 2500;
+    discount.discountAmount = roundToTwoDecimals(subtotal - discount.finalPayableFee);
+  }
 
   const selectedActsLabel = bothActs ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);
