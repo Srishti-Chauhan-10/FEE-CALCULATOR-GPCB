@@ -285,11 +285,13 @@ export function buildSummaryPdfBytes(result, theme = FALLBACK_THEME) {
     color: C.deep,
   });
 
-  // State Discount rows
+  // State Discount & Minimum Fee rows
   const discountRows = [
+    ...(summary.minCpcbFee ? [['CPCB Minimum Fee', formatPdfCurrency(summary.minCpcbFee)]] : []),
     ['State Discount', summary.stateDiscountLabel],
-    ['Price Reduced', formatPdfCurrency(summary.discountAmount)],
-    ['After State Discount', formatPdfCurrency(summary.finalPayableFee)],
+    ['Discounted Amount', formatPdfCurrency(summary.discountAmount)],
+    ...(summary.minGpcbFee ? [['GPCB Minimum Fee', formatPdfCurrency(summary.minGpcbFee)]] : []),
+    ['Amount After State Discount', formatPdfCurrency(summary.finalPayableFee)],
   ];
   y -= 26;
   discountRows.forEach(([comp, amt]) => {
