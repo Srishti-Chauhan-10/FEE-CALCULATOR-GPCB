@@ -1170,6 +1170,9 @@ init();
 
 
 if (new URLSearchParams(window.location.search).get('from') === 'admin') {
+  sessionStorage.setItem('gpcb_from_admin', '1');
+}
+if (sessionStorage.getItem('gpcb_from_admin') === '1') {
   const backLink = document.getElementById('back-to-admin-link');
   if (backLink) backLink.style.display = 'inline-flex';
 }

@@ -44,7 +44,16 @@ async function saveDiscount(activityType, percentText) {
 
 function render(rows) {
   tbody.innerHTML = '';
-  rows.forEach((row) => {
+  const ordered = [
+    'Mining Projects',
+    'Aqua Culture Activities',
+    'Genset as the only source',
+    'Coffee Pulping Activities',
+  ];
+  rows
+    .filter((r) => ordered.includes(r.activityType))
+    .sort((a, b) => ordered.indexOf(a.activityType) - ordered.indexOf(b.activityType))
+    .forEach((row) => {
     const tr = document.createElement('tr');
 
     const tdName = document.createElement('td');
