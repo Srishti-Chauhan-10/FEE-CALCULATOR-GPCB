@@ -135,7 +135,7 @@ async function loadOverview() {
             return `<div class="sector-bar-row">
               <span>${s.sector_name}</span>
               <div class="sector-bar-track"><div class="sector-bar-fill" style="width:${pct}%"></div></div>
-              <span style="text-align:right;font-weight:600">${s.count} apps</span>
+              <span style="text-align:right;font-weight:600">${s.count} entries</span>
             </div>`;
           })
           .join('')
@@ -203,8 +203,18 @@ async function loadApplications() {
   const commonEnd = (a) =>
     `<td>₹ ${Number(a.annual_cf).toLocaleString('en-IN')}</td><td>₹ ${Number(a.final_fee).toLocaleString('en-IN')}</td><td>${new Date(a.submission_date).toLocaleDateString()}</td><td>${actBtn(a)}</td>`;
 
-  if (sector === 'genset' || sector === 'industrial' || sector === 'local_bodies') {
+  if (sector === 'genset') {
     thead.innerHTML = `<tr>${commonHead}<th>DG Rating (KVA)</th><th>Fee Slab</th>${commonTail}</tr>`;
+    tbody.innerHTML = data.items
+      .map((a) => `<tr>${commonCells(a)}<td>${a.dg_rating_kva ?? '—'}</td><td>${a.slab_label ?? '—'}</td>${commonEnd(a)}</tr>`)
+      .join('');
+  } else if (sector === 'industrial') {
+    thead.innerHTML = `<tr>${commonHead}<th>Capital Investment (₹)</th><th>Category / Lakhs / Slab</th>${commonTail}</tr>`;
+    tbody.innerHTML = data.items
+      .map((a) => `<tr>${commonCells(a)}<td>${a.dg_rating_kva ?? '—'}</td><td>${a.slab_label ?? '—'}</td>${commonEnd(a)}</tr>`)
+      .join('');
+  } else if (sector === 'local_bodies') {
+    thead.innerHTML = `<tr>${commonHead}<th>Sewage (KLD)</th><th>Ownership / Project / Slab</th>${commonTail}</tr>`;
     tbody.innerHTML = data.items
       .map((a) => `<tr>${commonCells(a)}<td>${a.dg_rating_kva ?? '—'}</td><td>${a.slab_label ?? '—'}</td>${commonEnd(a)}</tr>`)
       .join('');

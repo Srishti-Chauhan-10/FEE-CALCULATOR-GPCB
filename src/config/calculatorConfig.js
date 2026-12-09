@@ -4,6 +4,8 @@ import {
 } from './aquaCultureConfig.js';
 import { getPublicCoffeePulpingConfig, COFFEE_PULPING_ACTIVITY } from './coffeePulpingConfig.js';
 import { getPublicMiningConfig } from './miningConfig.js';
+import { getPublicIndustryConfig } from './industryConfig.js';
+import { getPublicLocalBodiesConfig } from './localBodiesConfig.js';
 import { getPublicSectorThemes } from './sectorThemes.js';
 
 /**
@@ -92,6 +94,8 @@ export function getPublicCalculatorConfig() {
     aquaCulture: getPublicAquaCultureConfig(),
     coffeePulping: getPublicCoffeePulpingConfig(),
     mining: getPublicMiningConfig(),
+    industry: getPublicIndustryConfig(),
+    localBodies: getPublicLocalBodiesConfig(),
     sectorThemes: getPublicSectorThemes(),
     dgSetSlabs: DG_SET_FEE_SLABS.map(({ id, label, annualFee }) => ({
       id,

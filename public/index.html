@@ -275,6 +275,74 @@
               <p class="field-error" id="error-miningType" role="alert"></p>
             </div>
 
+            <!-- Industrial Sectors fields -->
+            <div class="form-group hidden" data-field="capitalInvestmentRs">
+              <label for="capitalInvestmentRs" class="form-label">
+                Capital Investment (₹) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <input id="capitalInvestmentRs" name="capitalInvestmentRs" type="number" min="1" step="any" class="form-control" placeholder="e.g. 5000000" aria-describedby="error-capitalInvestmentRs" />
+              <p class="field-error" id="error-capitalInvestmentRs" role="alert"></p>
+            </div>
+
+            <div class="form-group hidden" data-field="capitalInvestmentLakhs">
+              <label for="capitalInvestmentLakhs" class="form-label">
+                Capital Investment (in Lakhs)
+              </label>
+              <input id="capitalInvestmentLakhs" name="capitalInvestmentLakhs" type="text" class="form-control" readonly placeholder="Auto-calculated" />
+            </div>
+
+            <div class="form-group hidden" data-field="industryCategory">
+              <label for="industryCategory" class="form-label">
+                Category of Industry <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="industryCategory" name="industryCategory" class="form-control" aria-describedby="error-industryCategory">
+                  <option value="">Select Category</option>
+                  <option value="green">Green</option>
+                  <option value="orange">Orange</option>
+                  <option value="red">Red</option>
+                </select>
+              </div>
+              <p class="field-error" id="error-industryCategory" role="alert"></p>
+            </div>
+
+            <!-- Local Bodies & Infrastructure Projects fields -->
+            <div class="form-group hidden" data-field="landOwnership">
+              <label for="landOwnership" class="form-label">
+                Land Ownership Type <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="landOwnership" name="landOwnership" class="form-control" aria-describedby="error-landOwnership">
+                  <option value="">Select Ownership</option>
+                  <option value="owned">Owned</option>
+                  <option value="leased">Leased</option>
+                </select>
+              </div>
+              <p class="field-error" id="error-landOwnership" role="alert"></p>
+            </div>
+
+            <div class="form-group hidden" data-field="projectType">
+              <label for="projectType" class="form-label">
+                Type of Project <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="projectType" name="projectType" class="form-control" aria-describedby="error-projectType">
+                  <option value="">Select Project Type</option>
+                  <option value="local_body_residential">Local body and Residential</option>
+                  <option value="other_than_residential">Other than Residential</option>
+                </select>
+              </div>
+              <p class="field-error" id="error-projectType" role="alert"></p>
+            </div>
+
+            <div class="form-group hidden" data-field="sewageKld">
+              <label for="sewageKld" class="form-label">
+                Sewage Generated / Handled (in KLD) <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <input id="sewageKld" name="sewageKld" type="number" min="0.01" step="any" class="form-control" placeholder="e.g. 50" aria-describedby="error-sewageKld" />
+              <p class="field-error" id="error-sewageKld" role="alert"></p>
+            </div>
+
             <!-- Field 4: Number of Years Applied For -->
             <div class="form-group" data-field="years">
               <label for="years" class="form-label">
@@ -494,18 +562,18 @@
             <span class="summary-value" id="sum-state-discount">—</span>
           </div>
           <div class="summary-item">
-            <span class="summary-label">Discounted Amount (Price Reduced)</span>
+            <span class="summary-label">Discounted Amount (Amount Reduced)</span>
             <span class="summary-value" id="sum-discount-amount">—</span>
           </div>
           <div class="summary-item">
-            <span class="summary-label">Final Payable After State Discount</span>
+            <span class="summary-label">Amount After State Discount</span>
             <span class="summary-value" id="sum-after-discount">—</span>
           </div>
         </div>
 
         <div class="payable-banner">
           <div class="payable-left">
-            <span class="payable-label">Final Payable Consent Fees After State Discount</span>
+            <span class="payable-label">Amount After State Discount</span>
             <p class="payable-explanation" id="sum-explanation">—</p>
           </div>
           <div class="payable-amount" id="sum-final-amount">₹0</div>

@@ -14,6 +14,10 @@ import { calculateCoffeePulpingFee } from './coffeePulpingFeeCalculator.js';
 import { COFFEE_PULPING_ACTIVITY } from '../config/coffeePulpingConfig.js';
 import { calculateMiningFee } from './miningFeeCalculator.js';
 import { MINING_ACTIVITY } from '../config/miningConfig.js';
+import { calculateIndustryFee } from './industryFeeCalculator.js';
+import { INDUSTRY_ACTIVITY } from '../config/industryConfig.js';
+import { calculateLocalBodiesFee } from './localBodiesFeeCalculator.js';
+import { LOCAL_BODIES_ACTIVITY } from '../config/localBodiesConfig.js';
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
 
 // Re-exported so existing imports from this module keep working.
@@ -267,6 +271,12 @@ export function calculateConsentFee(input, options = {}) {
   }
   if (activity === MINING_ACTIVITY) {
     return calculateMiningFee(input, options);
+  }
+  if (activity === INDUSTRY_ACTIVITY) {
+    return calculateIndustryFee(input, options);
+  }
+  if (activity === LOCAL_BODIES_ACTIVITY) {
+    return calculateLocalBodiesFee(input, options);
   }
   return calculateDgSetConsentFee(input, options);
 }

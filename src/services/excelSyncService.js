@@ -19,10 +19,6 @@ const COMMON_COLUMNS = [
   { header: 'Discount %', key: 'discount_percent', width: 12 },
   { header: 'Discount Amount (INR)', key: 'discount_amount', width: 20 },
   { header: 'Final Fee (INR)', key: 'final_fee', width: 18 },
-  { header: 'Status', key: 'status', width: 15 },
-  { header: 'Applicant Name', key: 'applicant_name', width: 24 },
-  { header: 'Applicant Email', key: 'applicant_email', width: 26 },
-  { header: 'Applicant Phone', key: 'applicant_phone', width: 16 },
 ];
 
 const SECTOR_EXTRA_COLUMNS = {
@@ -31,12 +27,12 @@ const SECTOR_EXTRA_COLUMNS = {
     { header: 'Fee Slab', key: 'slab_label', width: 28 },
   ],
   industrial: [
-    { header: 'DG Rating (KVA)', key: 'dg_rating_kva', width: 16 },
-    { header: 'Fee Slab', key: 'slab_label', width: 28 },
+    { header: 'Capital Investment (INR)', key: 'dg_rating_kva', width: 22 },
+    { header: 'Category / Lakhs / Slab', key: 'slab_label', width: 38 },
   ],
   local_bodies: [
-    { header: 'DG Rating (KVA)', key: 'dg_rating_kva', width: 16 },
-    { header: 'Fee Slab', key: 'slab_label', width: 28 },
+    { header: 'Sewage (KLD)', key: 'dg_rating_kva', width: 16 },
+    { header: 'Ownership / Project / Slab', key: 'slab_label', width: 40 },
   ],
   aqua_culture: [
     { header: 'Leasehold Area (ha)', key: 'leasehold_area_ha', width: 20 },

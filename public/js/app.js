@@ -213,6 +213,8 @@ function sectorKind(activityValue = elements.activityType.value) {
   if (isAquaSelected(activityValue)) return 'aqua';
   if (isCoffeeSelected(activityValue)) return 'coffee';
   if (isMiningSelected(activityValue)) return 'mining';
+  if (activityValue === 'Industrial Sectors') return 'industry';
+  if (activityValue === 'Local Bodies & Infrastructure Projects') return 'local_bodies';
   return 'dg';
 }
 
@@ -302,12 +304,20 @@ function applyFormContext() {
   const aqua = kind === 'aqua';
   const coffee = kind === 'coffee';
   const mining = kind === 'mining';
-  elements.dgGroup.classList.toggle('hidden', aqua || coffee || mining);
+  const industry = kind === 'industry';
+  const localBodies = kind === 'local_bodies';
+  elements.dgGroup.classList.toggle('hidden', aqua || coffee || mining || industry || localBodies);
   elements.areaGroup.classList.toggle('hidden', !(aqua || mining));
   elements.pulpingGroup.classList.toggle('hidden', !coffee);
   elements.mineralGroup.classList.toggle('hidden', !mining);
   elements.capacityGroup.classList.toggle('hidden', !mining);
   elements.miningTypeGroup.classList.toggle('hidden', !mining);
+  document.querySelector('[data-field="capitalInvestmentRs"]')?.classList.toggle('hidden', !industry);
+  document.querySelector('[data-field="capitalInvestmentLakhs"]')?.classList.toggle('hidden', !industry);
+  document.querySelector('[data-field="industryCategory"]')?.classList.toggle('hidden', !industry);
+  document.querySelector('[data-field="landOwnership"]')?.classList.toggle('hidden', !localBodies);
+  document.querySelector('[data-field="projectType"]')?.classList.toggle('hidden', !localBodies);
+  document.querySelector('[data-field="sewageKld"]')?.classList.toggle('hidden', !localBodies);
   elements.dgRatingKva.required = kind === 'dg';
   elements.leaseholdArea.required = aqua || mining;
   elements.pulpingType.required = coffee;
@@ -422,6 +432,11 @@ function collectPayload() {
     mineral: kind === 'mining' ? elements.mineral.value : undefined,
     consentedCapacity: kind === 'mining' ? elements.consentedCapacity.value : undefined,
     miningType: kind === 'mining' ? elements.miningType.value : undefined,
+    capitalInvestmentRs: kind === 'industry' ? document.getElementById('capitalInvestmentRs')?.value : undefined,
+    industryCategory: kind === 'industry' ? document.getElementById('industryCategory')?.value : undefined,
+    landOwnership: kind === 'local_bodies' ? document.getElementById('landOwnership')?.value : undefined,
+    projectType: kind === 'local_bodies' ? document.getElementById('projectType')?.value : undefined,
+    sewageKld: kind === 'local_bodies' ? document.getElementById('sewageKld')?.value : undefined,
     // CTE: years not applicable -> not sent at all.
     years: isYearsApplicable(elements.consentType.value) ? elements.years.value : undefined,
     acts: {
@@ -1107,4 +1122,12 @@ document.getElementById('copy-summary-btn')?.addEventListener('click', async () 
     btn.textContent = 'Copied!';
     setTimeout(() => { btn.textContent = orig; }, 1800);
   } catch {}
+});
+
+document.getElementById('capitalInvestmentRs')?.addEventListener('input', (e) => {
+  const val = Number(e.target.value);
+  const lakhsEl = document.getElementById('capitalInvestmentLakhs');
+  if (lakhsEl) {
+    lakhsEl.value = Number.isFinite(val) && val > 0 ? `${(val / 100000).toFixed(2)} Lakhs` : '';
+  }
 });

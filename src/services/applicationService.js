@@ -47,12 +47,34 @@ function generateApplicationUid() {
 
 async function insertSectorDetails(client, appId, sectorCode, r) {
   const inp = r.inputs || {};
-  if (sectorCode === 'genset' || sectorCode === 'industrial' || sectorCode === 'local_bodies') {
+  if (sectorCode === 'genset') {
     const table = CODE_TO_SECTOR[sectorCode].table;
     await client.query(
       `INSERT INTO ${table} (application_id, dg_rating_kva, slab_id, slab_label)
        VALUES ($1, $2, $3, $4)`,
       [appId, inp.dgRatingKva, r.slab.id, r.slab.label]
+    );
+  } else if (sectorCode === 'industrial') {
+    await client.query(
+      `INSERT INTO sector_industrial_details (application_id, dg_rating_kva, slab_id, slab_label)
+       VALUES ($1, $2, $3, $4)`,
+      [
+        appId,
+        inp.capitalInvestmentRs,
+        inp.industryCategoryId || r.slab.id,
+        `${inp.industryCategoryLabel} | ₹${inp.capitalInvestmentLakhs} Lakhs | ${r.slab.label}`,
+      ]
+    );
+  } else if (sectorCode === 'local_bodies') {
+    await client.query(
+      `INSERT INTO sector_local_bodies_details (application_id, dg_rating_kva, slab_id, slab_label)
+       VALUES ($1, $2, $3, $4)`,
+      [
+        appId,
+        inp.sewageKld,
+        inp.projectTypeId || r.slab.id,
+        `${inp.landOwnershipLabel} | ${inp.projectTypeLabel} | ${r.slab.label}`,
+      ]
     );
   } else if (sectorCode === 'aqua_culture') {
     await client.query(
