@@ -460,7 +460,22 @@ function validateClientInputs(payload) {
   const kind = sectorKind(payload.activityType);
   const aqua = kind === 'aqua';
 
-  if (kind === 'mining') {
+  if (kind === 'industry') {
+    const ci = Number(payload.capitalInvestmentRs);
+    if (!Number.isFinite(ci) || ci <= 0) {
+      errors.capitalInvestmentRs = 'Please enter a valid positive Capital Investment in Rs.';
+    }
+    if (!payload.industryCategory) {
+      errors.industryCategory = 'Please select Category of Industry.';
+    }
+  } else if (kind === 'local_bodies') {
+    if (!payload.landOwnership) errors.landOwnership = 'Please select Land Ownership Type.';
+    if (!payload.projectType) errors.projectType = 'Please select Type of Project.';
+    const kld = Number(payload.sewageKld);
+    if (!Number.isFinite(kld) || kld <= 0) {
+      errors.sewageKld = 'Please enter a valid positive Sewage Generated / Handled (in KLD).';
+    }
+  } else if (kind === 'mining') {
     if (!payload.mineral) errors.mineral = 'Please select the Mineral.';
     const rawArea = String(payload.leaseholdArea ?? '').trim();
     if (!/^(\d+\.?\d*|\.\d+)$/.test(rawArea) || !(Number(rawArea) > 0)) {
