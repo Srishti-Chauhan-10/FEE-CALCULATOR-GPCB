@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimum Fees Configuration | GPCB Admin</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <img src="/assets/gpcb-logo.jpg" alt="GPCB Logo" class="admin-logo" />
+        <div>
+          <h1>Minimum Fees Configuration</h1>
+          <p>CPCB (New Notification) &amp; GPCB (Proposed) Minimum Fee Benchmarks</p>
+        </div>
+      </div>
+      <div class="admin-user-bar">
+        <a href="/admin" class="btn-secondary-sm">← Back to Admin Dashboard</a>
+        <a href="/discounts.html" class="btn-secondary-sm">State Discounts</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="panel-card" style="margin-bottom: 1.25rem;">
+      <h3>1. Minimum CTE Fee (Applicable: Mining, Industrial, Local Bodies / STP)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th>Green (₹)</th>
+              <th>Orange (₹)</th>
+              <th>Red (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CPCB Minimum CTE Fee (New Notification)</td>
+              <td><input type="number" value="20000" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="30000" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="40000" style="width:100px;padding:4px;" /></td>
+            </tr>
+            <tr>
+              <td>GPCB Minimum CTE Fee (Proposed)</td>
+              <td><input type="number" value="2500" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="2500" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="2500" style="width:100px;padding:4px;" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card" style="margin-bottom: 1.25rem;">
+      <h3>2. Minimum CCA / CTO Fee Per Year (Applicable: Mining, Industrial)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th>Green (₹/yr)</th>
+              <th>Orange (₹/yr)</th>
+              <th>Red (₹/yr)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CPCB Minimum CTO Fee (New Notification)</td>
+              <td><input type="number" value="10000" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="15000" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="20000" style="width:100px;padding:4px;" /></td>
+            </tr>
+            <tr>
+              <td>GPCB Minimum CTO Fee (Proposed)</td>
+              <td><input type="number" value="6875" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="9750" style="width:100px;padding:4px;" /></td>
+              <td><input type="number" value="12500" style="width:100px;padding:4px;" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>3. Sector-Wise Applicability</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>CTE Minimum</th>
+              <th>CTO (CCA) Minimum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mining Projects</td><td>Applicable</td><td>Applicable</td></tr>
+            <tr><td>Industrial Sectors</td><td>Applicable</td><td>Applicable</td></tr>
+            <tr><td>Local Bodies &amp; Infrastructure Projects (STP)</td><td>Applicable</td><td>Not Applicable</td></tr>
+            <tr><td>Aqua Culture Activities</td><td>Not Applicable</td><td>Not Applicable</td></tr>
+            <tr><td>Coffee Pulping Activities</td><td>Not Applicable</td><td>Not Applicable</td></tr>
+            <tr><td>Genset as the only source</td><td>Not Applicable</td><td>Not Applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

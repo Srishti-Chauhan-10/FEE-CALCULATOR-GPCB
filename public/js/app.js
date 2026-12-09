@@ -591,10 +591,16 @@ function renderFeeBreakup(result) {
     rows.push(createBreakupRow('Air Act Fee', summary.formatted.airActFee));
   }
 
-  rows.push(createBreakupRow('Subtotal', summary.formatted.subtotal, true));
+  rows.push(createBreakupRow('Total Fees Before Discount (CPCB Fees)', summary.formatted.subtotal, true));
+  if (summary.minimumCpcbApplied && summary.minCpcbFee) {
+    rows.push(createBreakupRow('Minimum CPCB Fee (Applied)', `₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}`));
+  }
   rows.push(createBreakupRow('State Discount', summary.formatted.stateDiscount));
-  rows.push(createBreakupRow('Price Reduced', summary.formatted.discountAmount));
-  rows.push(createBreakupRow('After State Discount', summary.formatted.finalPayableFee, true));
+  rows.push(createBreakupRow('Discounted Amount', summary.formatted.discountAmount));
+  if (summary.minimumGpcbApplied && summary.minGpcbFee) {
+    rows.push(createBreakupRow('Minimum GPCB Fee (Applied)', `₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}`));
+  }
+  rows.push(createBreakupRow('Amount After State Discount (GPCB Fees)', summary.formatted.finalPayableFee, true));
 
   rows.forEach((row) => elements.breakupTbody.appendChild(row));
 
@@ -654,7 +660,7 @@ function renderCompositionChart(result) {
     color: mixHex(theme.secondary, theme.primary, 0.2),
   });
   series.push({
-    label: 'Price Reduced',
+    label: 'Discounted Amount',
     value: summary.discountAmount,
     color: mixHex(theme.secondary, theme.primary, 0.6),
   });
@@ -961,6 +967,10 @@ function renderSummary(result) {
     } else {
       minGpcbItem.style.display = 'none';
     }
+  }
+  const skippedNote = document.getElementById('sum-discount-skipped-note');
+  if (skippedNote) {
+    skippedNote.style.display = summary.discountSkipped ? 'block' : 'none';
   }
   elements.sumStateDiscount.textContent = summary.formatted.stateDiscount;
   elements.sumDiscountAmount.textContent = summary.formatted.discountAmount;

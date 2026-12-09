@@ -55,7 +55,7 @@ export function enforceMinimumFees({
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
 
-  // STEP A: CPCB Minimum Check (Priority Rule)
+  // STEP A: CPCB Minimum Check -> Total Fees Before Discount = cpcbMinimumFee, Final Payable = gpcbMinimumFee
   if (origCpcb < cpcbMinimumFee) {
     return {
       applicable: true,
@@ -65,11 +65,11 @@ export function enforceMinimumFees({
       configuredDiscountPercentage: pct,
       configuredDiscountAmount: 0,
       effectiveDiscountAmount: 0,
-      calculatedGpcbFee: cpcbMinimumFee,
+      calculatedGpcbFee: gpcbMinimumFee,
       gpcbMinimumFee,
-      finalPayableFee: cpcbMinimumFee,
+      finalPayableFee: gpcbMinimumFee,
       minimumCpcbApplied: true,
-      minimumGpcbApplied: false,
+      minimumGpcbApplied: true,
       discountSkipped: true,
     };
   }

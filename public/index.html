@@ -511,7 +511,7 @@
       </section>
 
       <!-- Consent Fee Summary Card (Displayed After Calculation) -->
-      <section class="card summary-card hidden" id="fee-summary-section" aria-labelledby="summary-heading" aria-live="polite">
+      <section class="card summary-card hidden" id="fee-summary-section" style="display: none !important;" aria-labelledby="summary-heading" aria-live="polite">
         <div class="card-header">
           <div>
             <h2 class="card-title" id="summary-heading">Consent Fee Summary</h2>
@@ -583,6 +583,7 @@
           <div class="payable-left">
             <span class="payable-label">Final Payable Fees (GPCB Fees)</span>
             <p class="payable-explanation" id="sum-explanation">—</p>
+            <p id="sum-discount-skipped-note" style="display:none; color:#fde68a; font-size:0.85rem; margin:0.35rem 0 0;">State discount not applicable because the calculated CPCB fee is below the CPCB minimum fee.</p>
           </div>
           <div class="payable-amount" id="sum-final-amount">₹0</div>
         </div>

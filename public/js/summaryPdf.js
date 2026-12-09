@@ -287,11 +287,11 @@ export function buildSummaryPdfBytes(result, theme = FALLBACK_THEME) {
 
   // State Discount & Minimum Fee rows
   const discountRows = [
-    ...(summary.minCpcbFee ? [['CPCB Minimum Fee', formatPdfCurrency(summary.minCpcbFee)]] : []),
+    ...(summary.minimumCpcbApplied && summary.minCpcbFee ? [['Minimum CPCB Fee (Applied)', formatPdfCurrency(summary.minCpcbFee)]] : []),
     ['State Discount', summary.stateDiscountLabel],
     ['Discounted Amount', formatPdfCurrency(summary.discountAmount)],
-    ...(summary.minGpcbFee ? [['GPCB Minimum Fee', formatPdfCurrency(summary.minGpcbFee)]] : []),
-    ['Amount After State Discount', formatPdfCurrency(summary.finalPayableFee)],
+    ...(summary.minimumGpcbApplied && summary.minGpcbFee ? [['Minimum GPCB Fee (Applied)', formatPdfCurrency(summary.minGpcbFee)]] : []),
+    ['Amount After State Discount (GPCB Fees)', formatPdfCurrency(summary.finalPayableFee)],
   ];
   y -= 26;
   discountRows.forEach(([comp, amt]) => {

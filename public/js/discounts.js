@@ -105,3 +105,45 @@ async function init() {
 }
 
 init();
+
+async function renderSectorDiscountTables() {
+  const res = await fetch('/api/config');
+  const cfg = await res.json();
+  const stpTbody = document.getElementById('stp-discount-tbody');
+  if (stpTbody && cfg.localBodies?.slabs) {
+    const defaults = [
+      [30, 45], [73, 75], [83, 84], [85, 88], [90, 92],
+      [91, 92], [92, 93], [92, 89], [92, 92], [94, 96],
+    ];
+    stpTbody.innerHTML = cfg.localBodies.slabs
+      .map((s, i) => `<tr>
+        <td>${s.label}</td>
+        <td><input type="number" step="0.1" min="0" max="100" value="${defaults[i]?.[0] ?? 0}" style="width:80px;padding:4px;" />%</td>
+        <td><input type="number" step="0.1" min="0" max="100" value="${defaults[i]?.[1] ?? 0}" style="width:80px;padding:4px;" />%</td>
+      </tr>`)
+      .join('');
+  }
+
+  const ccaTbody = document.getElementById('ind-cca-tbody');
+  const cteTbody = document.getElementById('ind-cte-tbody');
+  if (ccaTbody && cteTbody && cfg.industry?.slabs) {
+    const ccaDef = [
+      [60.5, 63.0, 65.0], [94.6, 94.1, 93.0], [96.1, 95.9, 94.1],
+      [98.4, 97.6, 96.7], [98.7, 97.9, 97.8], [99.0, 98.5, 97.7], [99.0, 98.8, 97.8],
+    ];
+    const cteDef = [
+      [52.6, 68.4, 76.3], [74.9, 83.3, 87.4], [85.2, 90.1, 92.6],
+      [91.5, 94.3, 95.7], [91.5, 94.3, 95.7], [92.3, 94.8, 96.1], [91.8, 94.5, 95.9],
+    ];
+    const makeRows = (defs) => cfg.industry.slabs.map((s, i) => `<tr>
+      <td>${s.label}</td>
+      <td><input type="number" step="0.1" min="0" max="100" value="${defs[i]?.[0] ?? 0}" style="width:75px;padding:4px;" />%</td>
+      <td><input type="number" step="0.1" min="0" max="100" value="${defs[i]?.[1] ?? 0}" style="width:75px;padding:4px;" />%</td>
+      <td><input type="number" step="0.1" min="0" max="100" value="${defs[i]?.[2] ?? 0}" style="width:75px;padding:4px;" />%</td>
+    </tr>`).join('');
+    ccaTbody.innerHTML = makeRows(ccaDef);
+    cteTbody.innerHTML = makeRows(cteDef);
+  }
+}
+
+renderSectorDiscountTables();
