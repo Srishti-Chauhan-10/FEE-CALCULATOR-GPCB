@@ -11,6 +11,7 @@ import {
   formatYearsCount,
 } from './feeUtils.js';
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
+import { enforceMinimumFees } from './minimumFeeEngine.js';
 
 /**
  * Mining Projects fee calculator (Mineral / Area / Capacity / Type of Mining based).
@@ -171,8 +172,23 @@ export function calculateMiningFee(input, options = {}) {
   const actMultiplier = actCount === 2 ? 2 : 1;
   const waterActFee = acts.water ? calculatedConsentFee : 0;
   const airActFee = acts.air ? calculatedConsentFee : 0;
-  const subtotal = roundToTwoDecimals(calculatedConsentFee * actMultiplier);
-  const discount = applyStateDiscount(subtotal, activityType, options);
+  const rawSubtotal = roundToTwoDecimals(calculatedConsentFee * actMultiplier);
+  const rawDiscount = applyStateDiscount(rawSubtotal, activityType, options);
+  const minResult = enforceMinimumFees({
+    activityType,
+    consentTypeCode: consentType.shortCode,
+    category: 'green',
+    years: years || 1,
+    originalCpcbFee: rawSubtotal,
+    configuredDiscountPercentage: rawDiscount.percent,
+  });
+  const subtotal = minResult.enforcedCpcbFee;
+  const discount = {
+    percent: minResult.discountSkipped ? 0 : minResult.configuredDiscountPercentage,
+    percentLabel: minResult.discountSkipped ? '0% (Skipped)' : `${minResult.configuredDiscountPercentage}%`,
+    discountAmount: minResult.effectiveDiscountAmount,
+    finalPayableFee: minResult.finalPayableFee,
+  };
 
   const selectedActsList = [];
   if (acts.water) selectedActsList.push('Water Act');
@@ -237,12 +253,18 @@ export function calculateMiningFee(input, options = {}) {
         airActFee: acts.air ? airActFee : null,
         actMultiplier,
         subtotal,
+        ...minResult,
+        minCpcbFee: minResult.cpcbMinimumFee,
+        minGpcbFee: minResult.gpcbMinimumFee,
       },
       summary: {
         annualFeeFormulaText: cfFormulaText,
         consentCalculationText: consentFormulaText,
         fullFormulaExplanation,
         subtotal,
+        ...minResult,
+        minCpcbFee: minResult.cpcbMinimumFee,
+        minGpcbFee: minResult.gpcbMinimumFee,
         ...discountSummaryFields(subtotal, fullFormulaExplanation, discount),
         formatted: {
           annualConsentFee: formatINR(annualConsentFee),

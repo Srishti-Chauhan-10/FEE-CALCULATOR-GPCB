@@ -909,7 +909,13 @@ function renderSummary(result) {
     ? `${inputs.pulpingTypeLabel} (PF ${inputs.pulpingFactor.toFixed(2)})`
     : isAquaResult
     ? inputs.areaLabel
-    : `${inputs.dgRatingKva} KVA`;
+    : inputs.dgRatingKva !== undefined && inputs.dgRatingKva !== null
+      ? `${inputs.dgRatingKva} KVA`
+      : '—';
+  const dgSummaryItem = elements.sumDgRating?.closest('.summary-item');
+  if (dgSummaryItem) {
+    dgSummaryItem.classList.toggle('hidden', !(inputs.dgRatingKva !== undefined && inputs.dgRatingKva !== null));
+  }
   elements.sumMiningItem.classList.toggle('hidden', !isMiningResult);
   if (isMiningResult) {
     elements.sumMining.textContent = `Leasehold Area: ${inputs.areaLabel} (AF ${inputs.areaFactor.toFixed(2)}) • Consented Capacity: ${inputs.capacityLabel} • Type of Mining: ${inputs.miningTypeLabel} (TMF ${inputs.miningTypeFactor.toFixed(2)})`;

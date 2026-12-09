@@ -11,6 +11,7 @@ import {
   formatYearsCount,
 } from './feeUtils.js';
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
+import { enforceMinimumFees } from './minimumFeeEngine.js';
 
 export function calculateLocalBodiesFee(input = {}, options = {}) {
   const errors = {};
@@ -69,16 +70,27 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
   const rawSubtotal = isCte
     ? roundToTwoDecimals(2 * annualConsentFee)
     : roundToTwoDecimals(annualConsentFee * parsedYears);
-  const subtotal = isCte ? Math.max(rawSubtotal, 20000) : rawSubtotal;
 
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : slab.discount[projObj.id];
-  const discount = applyStateDiscount(subtotal, LOCAL_BODIES_ACTIVITY, { discountPercent });
-  if (isCte && discount.finalPayableFee < 2500) {
-    discount.finalPayableFee = 2500;
-    discount.discountAmount = roundToTwoDecimals(subtotal - discount.finalPayableFee);
-  }
+
+  const minResult = enforceMinimumFees({
+    activityType: LOCAL_BODIES_ACTIVITY,
+    consentTypeCode: consentTypeObj.shortCode,
+    category: 'green',
+    years: parsedYears || 1,
+    originalCpcbFee: rawSubtotal,
+    configuredDiscountPercentage: discountPercent,
+  });
+
+  const subtotal = minResult.enforcedCpcbFee;
+  const discount = {
+    percent: minResult.discountSkipped ? 0 : minResult.configuredDiscountPercentage,
+    percentLabel: minResult.discountSkipped ? '0% (Skipped)' : `${minResult.configuredDiscountPercentage}%`,
+    discountAmount: minResult.effectiveDiscountAmount,
+    finalPayableFee: minResult.finalPayableFee,
+  };
 
   const selectedActsLabel = bothActs ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);
@@ -125,8 +137,9 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
         consentCalculationText,
         fullFormulaExplanation: `${consentTypeObj.shortCode} Fee (${consentCalculationText}) [${selectedActsLabel}] = ${formatINR(subtotal)}`,
         subtotal,
-        minCpcbFee: isCte ? 20000 : null,
-        minGpcbFee: isCte ? 2500 : null,
+        ...minResult,
+        minCpcbFee: minResult.cpcbMinimumFee,
+        minGpcbFee: minResult.gpcbMinimumFee,
         ...discountSummaryFields(
           subtotal,
           `${consentTypeObj.shortCode} Fee (${consentCalculationText}) [${selectedActsLabel}] = ${formatINR(subtotal)}`,

@@ -1400,3 +1400,21 @@ html[data-sector='default'] .bg-waves .wave-line { stroke: rgba(60, 72, 84, 0.18
 .discount-status.is-error {
   color: var(--danger-600);
 }
+
+/* Glassmorphic UI/UX Polish */
+.card, .summary-card, .visualization-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}

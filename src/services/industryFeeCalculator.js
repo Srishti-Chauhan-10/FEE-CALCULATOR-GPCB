@@ -10,6 +10,7 @@ import {
   formatYearsCount,
 } from './feeUtils.js';
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
+import { enforceMinimumFees } from './minimumFeeEngine.js';
 
 export function calculateIndustryProgressiveCF(ciRs, pif) {
   let baseFee = 0;
@@ -78,23 +79,27 @@ export function calculateIndustryFee(input = {}, options = {}) {
   const waterActFee = waterAct ? calculatedConsentFee : null;
   const airActFee = airAct ? calculatedConsentFee : null;
   const rawSubtotal = roundToTwoDecimals(calculatedConsentFee * actMultiplier);
-  const minCpcbMap = isCte
-    ? { green: 20000, orange: 30000, red: 40000 }
-    : { green: 10000 * parsedYears, orange: 15000 * parsedYears, red: 20000 * parsedYears };
-  const subtotal = Math.max(rawSubtotal, minCpcbMap[category.id]);
-
   const pdfDiscountPercent = isCte ? slab.cteDiscount[category.id] : slab.ccaDiscount[category.id];
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : pdfDiscountPercent;
-  const discount = applyStateDiscount(subtotal, INDUSTRY_ACTIVITY, { discountPercent });
-  const minGpcbMap = isCte
-    ? { green: 2500, orange: 2500, red: 2500 }
-    : { green: 6875 * parsedYears, orange: 9750 * parsedYears, red: 12500 * parsedYears };
-  if (discount.finalPayableFee < minGpcbMap[category.id]) {
-    discount.finalPayableFee = minGpcbMap[category.id];
-    discount.discountAmount = roundToTwoDecimals(subtotal - discount.finalPayableFee);
-  }
+
+  const minResult = enforceMinimumFees({
+    activityType: INDUSTRY_ACTIVITY,
+    consentTypeCode: consentTypeObj.shortCode,
+    category: category.id,
+    years: parsedYears || 1,
+    originalCpcbFee: rawSubtotal,
+    configuredDiscountPercentage: discountPercent,
+  });
+
+  const subtotal = minResult.enforcedCpcbFee;
+  const discount = {
+    percent: minResult.discountSkipped ? 0 : minResult.configuredDiscountPercentage,
+    percentLabel: minResult.discountSkipped ? '0% (Skipped)' : `${minResult.configuredDiscountPercentage}%`,
+    discountAmount: minResult.effectiveDiscountAmount,
+    finalPayableFee: minResult.finalPayableFee,
+  };
 
   const selectedActsLabel = waterAct && airAct ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);
@@ -143,8 +148,9 @@ export function calculateIndustryFee(input = {}, options = {}) {
         consentCalculationText,
         fullFormulaExplanation: `${consentTypeObj.shortCode} Fee (${consentCalculationText}) × ${actMultiplier} (${selectedActsLabel}) = ${formatINR(subtotal)}`,
         subtotal,
-        minCpcbFee: minCpcbMap[category.id],
-        minGpcbFee: minGpcbMap[category.id],
+        ...minResult,
+        minCpcbFee: minResult.cpcbMinimumFee,
+        minGpcbFee: minResult.gpcbMinimumFee,
         ...discountSummaryFields(
           subtotal,
           `${consentTypeObj.shortCode} Fee (${consentCalculationText}) × ${actMultiplier} (${selectedActsLabel}) = ${formatINR(subtotal)}`,
