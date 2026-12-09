@@ -83,7 +83,7 @@ export function calculateIndustryFee(input = {}, options = {}) {
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : pdfDiscountPercent;
-  const discount = applyStateDiscount(subtotal, discountPercent);
+  const discount = applyStateDiscount(subtotal, INDUSTRY_ACTIVITY, { discountPercent });
 
   const selectedActsLabel = waterAct && airAct ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);

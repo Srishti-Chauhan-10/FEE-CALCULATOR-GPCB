@@ -73,7 +73,7 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
     : slab.discount[projObj.id];
-  const discount = applyStateDiscount(subtotal, discountPercent);
+  const discount = applyStateDiscount(subtotal, LOCAL_BODIES_ACTIVITY, { discountPercent });
 
   const selectedActsLabel = bothActs ? 'Water Act & Air Act' : waterAct ? 'Water Act' : 'Air Act';
   const yearsText = isCte ? null : formatYearsCount(parsedYears);
