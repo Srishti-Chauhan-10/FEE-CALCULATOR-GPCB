@@ -924,6 +924,22 @@ function renderSummary(result) {
     ? `CF: ${summary.annualFeeFormulaText}; ${summary.consentCalculationText}`
     : summary.consentCalculationText;
   elements.sumSubtotal.textContent = summary.formatted.subtotal;
+  const breakupEl = document.getElementById('breakup-list');
+  if (breakupEl) {
+    breakupEl.querySelectorAll('.min-fee-breakup-row').forEach((el) => el.remove());
+    if (summary.minCpcbFee) {
+      const li = document.createElement('li');
+      li.className = 'breakup-row min-fee-breakup-row';
+      li.innerHTML = `<span class="breakup-label">Minimum CPCB Fee</span><span class="breakup-value">₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}</span>`;
+      breakupEl.appendChild(li);
+    }
+    if (summary.minGpcbFee) {
+      const li = document.createElement('li');
+      li.className = 'breakup-row min-fee-breakup-row';
+      li.innerHTML = `<span class="breakup-label">Minimum GPCB Fee</span><span class="breakup-value">₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}</span>`;
+      breakupEl.appendChild(li);
+    }
+  }
   const minCpcbItem = document.getElementById('sum-min-cpcb-item');
   const minGpcbItem = document.getElementById('sum-min-gpcb-item');
   if (minCpcbItem && minGpcbItem) {
