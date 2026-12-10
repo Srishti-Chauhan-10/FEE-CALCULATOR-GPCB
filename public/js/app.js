@@ -131,7 +131,20 @@ async function loadCalculatorConfig() {
   state.mining = config.mining || null;
   state.themes = config.sectorThemes || null;
 
-  populateSelect(elements.activityType, config.activityTypes, (item) => ({
+  const preferredOrder = [
+    'Industrial Sectors',
+    'Local Bodies & Infrastructure Projects',
+    'Mining Projects',
+  ];
+  const orderedActivities = [...config.activityTypes].sort((a, b) => {
+    const ia = preferredOrder.indexOf(a.value);
+    const ib = preferredOrder.indexOf(b.value);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return 0;
+  });
+  populateSelect(elements.activityType, orderedActivities, (item) => ({
     value: item,
     label: item,
   }));
@@ -611,26 +624,24 @@ function renderFeeBreakup(result) {
     rows.push(createBreakupRow('Air Act Fee', summary.formatted.airActFee));
   }
 
-  if (summary.minimumCpcbApplied && summary.minCpcbFee) {
-    rows.push(
-      createBreakupRow(
-        'Minimum CPCB Fee (Calculated fee is less than CPCB minimum fee, so minimum fee is applied)',
-        `₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}`
-      )
-    );
+  const cpcbLabel = summary.minimumCpcbApplied
+    ? 'Total Fees Before Discount (CPCB Fees — Minimum CPCB Fee Applied)'
+    : 'Total Fees Before Discount (CPCB Fees)';
+  const cpcbRow = createBreakupRow(cpcbLabel, summary.formatted.subtotal, true);
+  if (summary.minimumCpcbApplied) {
+    cpcbRow.classList.add('breakup-row-highlight-cpcb');
   }
-  rows.push(createBreakupRow('Total Fees Before Discount (CPCB Fees)', summary.formatted.subtotal, true));
-  rows.push(createBreakupRow('State Discount', summary.formatted.stateDiscount));
-  rows.push(createBreakupRow('Discounted Amount', summary.formatted.discountAmount));
-  if (summary.minimumGpcbApplied && summary.minGpcbFee) {
-    rows.push(
-      createBreakupRow(
-        'Minimum GPCB Fee (Calculated fee is less than GPCB minimum fee, so minimum fee is applied)',
-        `₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}`
-      )
-    );
+  rows.push(cpcbRow);
+
+  if (!summary.discountSkipped) {
+    rows.push(createBreakupRow('State Discount', summary.formatted.stateDiscount));
+    rows.push(createBreakupRow('Discounted Amount', summary.formatted.discountAmount));
   }
-  rows.push(createBreakupRow('Amount After State Discount (GPCB Fees)', summary.formatted.finalPayableFee, true));
+
+  const gpcbLabel = summary.minimumGpcbApplied
+    ? 'Total Payable GPCB Fees (Minimum GPCB Fee Applied)'
+    : 'Amount After State Discount (GPCB Fees)';
+  rows.push(createBreakupRow(gpcbLabel, summary.formatted.finalPayableFee, true));
 
   rows.forEach((row) => elements.breakupTbody.appendChild(row));
 

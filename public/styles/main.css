@@ -1677,3 +1677,10 @@ textarea {
     0 22px 52px color-mix(in srgb, var(--forest-900) 22%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
+
+/* Subtle highlight for CPCB Minimum Fee applied row */
+.breakup-row-highlight-cpcb {
+  background: color-mix(in srgb, var(--t-primary) 10%, rgba(255, 255, 255, 0.72));
+  border-left: 3px solid var(--t-primary);
+  border-radius: 8px;
+}
