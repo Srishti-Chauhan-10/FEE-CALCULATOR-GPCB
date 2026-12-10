@@ -152,7 +152,6 @@ async function loadOverview() {
         <td>${a.sector_name}</td>
         <td>${a.consent_type}</td>
         <td>₹ ${Number(a.final_fee).toLocaleString('en-IN')}</td>
-        <td>${a.status}</td>
         <td>${new Date(a.updated_at).toLocaleString()}</td>
       </tr>`
     )
