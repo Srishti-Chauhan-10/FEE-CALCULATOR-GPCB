@@ -43,6 +43,9 @@
         <div class="form-group">
           <label for="loginPassword">Password</label>
           <input id="loginPassword" type="password" required autocomplete="current-password" />
+          <label style="display:flex;align-items:center;gap:0.4rem;font-weight:400;font-size:0.85rem;margin-top:0.35rem;cursor:pointer;">
+            <input type="checkbox" onchange="document.getElementById('loginPassword').type = this.checked ? 'text' : 'password'" style="width:auto;" /> Show Password
+          </label>
         </div>
         <div id="loginError" class="error-text" hidden></div>
         <button type="submit" class="btn-primary-full">Sign In</button>
@@ -59,6 +62,9 @@
             <div class="form-group">
               <label for="newAdminPassword">New Password</label>
               <input id="newAdminPassword" type="password" required minlength="4" />
+              <label style="display:flex;align-items:center;gap:0.4rem;font-weight:400;font-size:0.85rem;margin-top:0.35rem;cursor:pointer;">
+                <input type="checkbox" onchange="const t = this.checked ? 'text' : 'password'; document.getElementById('currentPassword').type = t; document.getElementById('newAdminPassword').type = t;" style="width:auto;" /> Show Password
+              </label>
             </div>
             <p id="changePasswordStatus" style="font-size:0.88rem;" hidden></p>
             <button type="submit" class="btn-primary-full">Update Password</button>
@@ -221,6 +227,9 @@
             <div class="form-group">
               <label for="newAdminPassword">New Password</label>
               <input id="newAdminPassword" type="password" required minlength="4" />
+              <label style="display:flex;align-items:center;gap:0.4rem;font-weight:400;font-size:0.85rem;margin-top:0.35rem;cursor:pointer;">
+                <input type="checkbox" onchange="const t = this.checked ? 'text' : 'password'; document.getElementById('currentPassword').type = t; document.getElementById('newAdminPassword').type = t;" style="width:auto;" /> Show Password
+              </label>
             </div>
             <p id="changePasswordStatus" style="font-size:0.88rem;" hidden></p>
             <button type="submit" class="btn-primary-full">Update Password</button>
