@@ -284,3 +284,76 @@
   border-radius: 999px;
   transition: width 0.3s ease;
 }
+
+
+/* ==========================================================================
+   ADMIN GLASSMORPHISM & TRANSITION REFINEMENTS
+   ========================================================================== */
+
+.admin-header {
+  background: rgba(15, 34, 58, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 30px rgba(10, 25, 47, 0.18);
+}
+
+.login-card,
+.panel-card,
+.stat-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 8px 32px rgba(15, 34, 58, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 36px rgba(15, 34, 58, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.tab-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+}
+
+.tab-panel.active {
+  animation: adminTabFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes adminTabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .tab-btn,
+  .tab-panel.active {
+    animation: none !important;
+    transition: none !important;
+  }
+}

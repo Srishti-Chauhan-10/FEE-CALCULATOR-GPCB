@@ -257,6 +257,24 @@ const SECTOR_TEXT = {
     viz: 'Visual breakdown of calculated fee components and Mineral Factor (MF) comparison.',
     summary: 'Verified fee summary for your selected Mining Projects application parameters.',
   },
+  industry: {
+    badge: 'UCAMS Industrial Sectors Schedule',
+    form: 'Enter your capital investment, industry category, consent type, validity duration (for CTO), and applicable environmental acts.',
+    slabSummary: 'View Annual Consent Fee (CF) Schedule for Industrial Sectors',
+    slabLabel: 'Capital Investment',
+    basis: 'capital investment and industry category',
+    viz: 'Visual breakdown of calculated fee components and Industrial Sector comparison.',
+    summary: 'Verified fee summary for your selected Industrial Sector application parameters.',
+  },
+  local_bodies: {
+    badge: 'UCAMS Local Bodies & Infrastructure Schedule',
+    form: 'Select land ownership, project type, sewage/capacity details, consent type, validity duration (for CTO), and applicable environmental acts.',
+    slabSummary: 'View Annual Consent Fee (CF) Schedule for Local Bodies & Infrastructure',
+    slabLabel: 'Project Category',
+    basis: 'land ownership, project type, and capacity',
+    viz: 'Visual breakdown of calculated fee components and Local Bodies comparison.',
+    summary: 'Verified fee summary for your selected Local Bodies & Infrastructure parameters.',
+  },
 };
 
 /** Fee schedule for Mining Projects: the MF, AF and TMF tables (section rows + factor rows). */
