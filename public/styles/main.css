@@ -1590,3 +1590,35 @@ textarea:focus {
     scroll-behavior: auto !important;
   }
 }
+
+/* Bold Glassmorphism Visual Upgrade (v5) */
+.card,
+.panel-card,
+.summary-card,
+.slab-reference {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 40px color-mix(in srgb, var(--forest-900) 12%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-reset,
+.tab-btn {
+  border-radius: 999px;
+}
+
+.form-control,
+input[type='text'],
+input[type='number'],
+input[type='password'],
+select,
+textarea {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
