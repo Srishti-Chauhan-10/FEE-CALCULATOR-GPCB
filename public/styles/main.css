@@ -1668,3 +1668,12 @@ textarea {
     inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
     inset 0 -1px 1px rgba(255, 255, 255, 0.35);
 }
+
+/* Preserve Hero Image Clarity with Subtle Glass Rim */
+.hero-card {
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 22px 52px color-mix(in srgb, var(--forest-900) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
