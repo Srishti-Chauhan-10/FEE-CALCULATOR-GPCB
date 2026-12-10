@@ -34,16 +34,16 @@
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Glassmorphism surface & motion tokens */
-  --glass-bg: color-mix(in srgb, #ffffff 74%, var(--t-accent));
-  --glass-bg-strong: color-mix(in srgb, #ffffff 88%, var(--t-accent));
-  --glass-bg-subtle: color-mix(in srgb, #ffffff 56%, var(--t-accent));
-  --glass-border: color-mix(in srgb, #ffffff 68%, var(--t-secondary));
-  --glass-border-accent: color-mix(in srgb, var(--t-primary) 18%, rgba(255, 255, 255, 0.72));
-  --glass-blur: blur(14px) saturate(140%);
-  --glass-blur-sm: blur(10px) saturate(130%);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  --glass-shadow: 0 8px 32px color-mix(in srgb, var(--forest-900) 9%, transparent),
-                  0 1px 3px color-mix(in srgb, var(--forest-900) 5%, transparent);
+  --glass-bg: color-mix(in srgb, #ffffff 58%, transparent);
+  --glass-bg-strong: color-mix(in srgb, #ffffff 78%, transparent);
+  --glass-bg-subtle: color-mix(in srgb, #ffffff 42%, transparent);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-border-accent: color-mix(in srgb, var(--t-primary) 24%, rgba(255, 255, 255, 0.85));
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-blur-sm: blur(12px) saturate(140%);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 12px 36px color-mix(in srgb, var(--forest-900) 12%, transparent),
+                  0 2px 8px color-mix(in srgb, var(--forest-900) 6%, transparent);
   --glass-shadow-hover: 0 14px 40px color-mix(in srgb, var(--forest-900) 13%, transparent),
                         0 2px 6px color-mix(in srgb, var(--forest-900) 6%, transparent);
   --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -70,11 +70,11 @@ body {
   background-color: var(--bg-page);
   /* Layered depth: soft emerald + aqua glows over a gentle vertical tint */
   background-image:
-    radial-gradient(900px 520px at 6% -6%, color-mix(in srgb, var(--t-primary) 14%, transparent) 0%, transparent 62%),
-    radial-gradient(820px 480px at 100% 4%, color-mix(in srgb, var(--t-mid) 18%, transparent) 0%, transparent 60%),
-    radial-gradient(760px 520px at 92% 58%, color-mix(in srgb, var(--t-primary) 7%, transparent) 0%, transparent 62%),
-    radial-gradient(900px 560px at 0% 86%, color-mix(in srgb, var(--t-mid) 12%, transparent) 0%, transparent 62%),
-    linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 40%, #fff) 0%, color-mix(in srgb, var(--t-accent) 100%, #fff) 100%);
+    radial-gradient(900px 520px at 6% -6%, color-mix(in srgb, var(--t-primary) 24%, transparent) 0%, transparent 62%),
+    radial-gradient(820px 480px at 100% 4%, color-mix(in srgb, var(--t-mid) 28%, transparent) 0%, transparent 60%),
+    radial-gradient(760px 520px at 92% 58%, color-mix(in srgb, var(--t-primary) 14%, transparent) 0%, transparent 62%),
+    radial-gradient(900px 560px at 0% 86%, color-mix(in srgb, var(--t-mid) 22%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 55%, #eef2f6) 0%, color-mix(in srgb, var(--t-accent) 100%, #e8eef5) 100%);
   background-attachment: fixed;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
