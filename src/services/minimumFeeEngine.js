@@ -55,14 +55,15 @@ export function enforceMinimumFees({
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
 
-  // STEP A: CPCB Minimum Check
+  // Total Payable CPCB Fees (E): if A < C then C, else A
   const minimumCpcbApplied = origCpcb < cpcbMinimumFee;
   const enforcedCpcbFee = minimumCpcbApplied ? cpcbMinimumFee : origCpcb;
 
-  // STEP B: Apply State Discount on enforcedCpcbFee & Check GPCB Minimum
-  const configuredDiscountAmount = roundToTwoDecimals((enforcedCpcbFee * pct) / 100);
-  const calculatedGpcbFee = roundToTwoDecimals(enforcedCpcbFee - configuredDiscountAmount);
+  // Amount after State Discount (B) computed on A (origCpcb)
+  const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
+  const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
 
+  // Total Payable GPCB Fees (F): if B < D then D, else B
   if (calculatedGpcbFee < gpcbMinimumFee) {
     const effectiveDiscountAmount = roundToTwoDecimals(enforcedCpcbFee - gpcbMinimumFee);
     return {
