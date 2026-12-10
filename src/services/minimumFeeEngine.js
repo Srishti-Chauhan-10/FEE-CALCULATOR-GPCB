@@ -55,13 +55,13 @@ export function enforceMinimumFees({
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
 
-  // Discount is applied on originalCpcbFee
-  const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
-  const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
-
   // Total Payable CPCB Fees: max(originalCpcbFee, cpcbMinimumFee)
   const minimumCpcbApplied = origCpcb < cpcbMinimumFee;
   const enforcedCpcbFee = minimumCpcbApplied ? cpcbMinimumFee : origCpcb;
+
+  // Discount % is applied on Total Fees Before Discount (enforcedCpcbFee)
+  const configuredDiscountAmount = roundToTwoDecimals((enforcedCpcbFee * pct) / 100);
+  const calculatedGpcbFee = roundToTwoDecimals(enforcedCpcbFee - configuredDiscountAmount);
 
   // Total Payable GPCB Fees: max(calculatedGpcbFee, gpcbMinimumFee)
   const minimumGpcbApplied = calculatedGpcbFee < gpcbMinimumFee;
