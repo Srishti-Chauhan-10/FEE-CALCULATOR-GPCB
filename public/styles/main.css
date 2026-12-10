@@ -1622,3 +1622,49 @@ textarea {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.72);
 }
+
+/* Specular Glassmorphism & Ambient Sector Orbs (v6) */
+.bg-decor::before,
+.bg-decor::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.42;
+  pointer-events: none;
+  transition: background-color 300ms ease;
+}
+
+.bg-decor::before {
+  width: 420px;
+  height: 420px;
+  top: 8%;
+  left: -80px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--t-primary) 55%, transparent), transparent 70%);
+}
+
+.bg-decor::after {
+  width: 480px;
+  height: 480px;
+  bottom: 10%;
+  right: -100px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--t-secondary) 65%, var(--t-primary)), transparent 70%);
+}
+
+.card,
+.panel-card,
+.summary-card,
+.slab-reference {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    color-mix(in srgb, var(--t-primary) 8%, rgba(255, 255, 255, 0.44)) 100%
+  );
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 20px 48px color-mix(in srgb, var(--forest-900) 13%, transparent),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+}
