@@ -306,7 +306,8 @@ function applyFormContext() {
   const mining = kind === 'mining';
   const industry = kind === 'industry';
   const localBodies = kind === 'local_bodies';
-  elements.dgGroup.classList.toggle('hidden', aqua || coffee || mining || industry || localBodies);
+  const noSectorSelected = !elements.activityType.value;
+  elements.dgGroup.classList.toggle('hidden', noSectorSelected || aqua || coffee || mining || industry || localBodies);
   elements.areaGroup.classList.toggle('hidden', !(aqua || mining));
   elements.pulpingGroup.classList.toggle('hidden', !coffee);
   elements.mineralGroup.classList.toggle('hidden', !mining);
