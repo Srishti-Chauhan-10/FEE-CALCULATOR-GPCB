@@ -611,14 +611,24 @@ function renderFeeBreakup(result) {
     rows.push(createBreakupRow('Air Act Fee', summary.formatted.airActFee));
   }
 
-  rows.push(createBreakupRow('Total Fees Before Discount (CPCB Fees)', summary.formatted.subtotal, true));
   if (summary.minimumCpcbApplied && summary.minCpcbFee) {
-    rows.push(createBreakupRow('Minimum CPCB Fee (Applied)', `₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}`));
+    rows.push(
+      createBreakupRow(
+        'Minimum CPCB Fee (Calculated fee is less than CPCB minimum fee, so minimum fee is applied)',
+        `₹${Number(summary.minCpcbFee).toLocaleString('en-IN')}`
+      )
+    );
   }
+  rows.push(createBreakupRow('Total Fees Before Discount (CPCB Fees)', summary.formatted.subtotal, true));
   rows.push(createBreakupRow('State Discount', summary.formatted.stateDiscount));
   rows.push(createBreakupRow('Discounted Amount', summary.formatted.discountAmount));
   if (summary.minimumGpcbApplied && summary.minGpcbFee) {
-    rows.push(createBreakupRow('Minimum GPCB Fee (Applied)', `₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}`));
+    rows.push(
+      createBreakupRow(
+        'Minimum GPCB Fee (Calculated fee is less than GPCB minimum fee, so minimum fee is applied)',
+        `₹${Number(summary.minGpcbFee).toLocaleString('en-IN')}`
+      )
+    );
   }
   rows.push(createBreakupRow('Amount After State Discount (GPCB Fees)', summary.formatted.finalPayableFee, true));
 
