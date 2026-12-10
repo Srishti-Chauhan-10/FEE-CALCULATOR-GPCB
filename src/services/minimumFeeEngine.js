@@ -55,43 +55,28 @@ export function enforceMinimumFees({
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
 
-  // STEP A: CPCB Minimum Check -> Total Fees Before Discount = cpcbMinimumFee, Final Payable = gpcbMinimumFee
-  if (origCpcb < cpcbMinimumFee) {
-    return {
-      applicable: true,
-      originalCpcbFee: origCpcb,
-      cpcbMinimumFee,
-      enforcedCpcbFee: cpcbMinimumFee,
-      configuredDiscountPercentage: pct,
-      configuredDiscountAmount: 0,
-      effectiveDiscountAmount: 0,
-      calculatedGpcbFee: gpcbMinimumFee,
-      gpcbMinimumFee,
-      finalPayableFee: gpcbMinimumFee,
-      minimumCpcbApplied: true,
-      minimumGpcbApplied: true,
-      discountSkipped: true,
-    };
-  }
+  // STEP A: CPCB Minimum Check
+  const minimumCpcbApplied = origCpcb < cpcbMinimumFee;
+  const enforcedCpcbFee = minimumCpcbApplied ? cpcbMinimumFee : origCpcb;
 
-  // STEP B: Apply State Discount & Check GPCB Minimum
-  const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
-  const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
+  // STEP B: Apply State Discount on enforcedCpcbFee & Check GPCB Minimum
+  const configuredDiscountAmount = roundToTwoDecimals((enforcedCpcbFee * pct) / 100);
+  const calculatedGpcbFee = roundToTwoDecimals(enforcedCpcbFee - configuredDiscountAmount);
 
   if (calculatedGpcbFee < gpcbMinimumFee) {
-    const effectiveDiscountAmount = roundToTwoDecimals(origCpcb - gpcbMinimumFee);
+    const effectiveDiscountAmount = roundToTwoDecimals(enforcedCpcbFee - gpcbMinimumFee);
     return {
       applicable: true,
       originalCpcbFee: origCpcb,
       cpcbMinimumFee,
-      enforcedCpcbFee: origCpcb,
+      enforcedCpcbFee,
       configuredDiscountPercentage: pct,
       configuredDiscountAmount,
       effectiveDiscountAmount,
       calculatedGpcbFee,
       gpcbMinimumFee,
       finalPayableFee: gpcbMinimumFee,
-      minimumCpcbApplied: false,
+      minimumCpcbApplied,
       minimumGpcbApplied: true,
       discountSkipped: false,
     };
