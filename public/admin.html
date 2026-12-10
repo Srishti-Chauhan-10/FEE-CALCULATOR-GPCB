@@ -50,27 +50,6 @@
         <div id="loginError" class="error-text" hidden></div>
         <button type="submit" class="btn-primary-full">Sign In</button>
       </form>
-      <!-- Change Password Tab -->
-      <div id="tab-password" class="tab-panel">
-        <div class="panel-card" style="max-width:420px;">
-          <h3>Change Admin Password</h3>
-          <form id="changePasswordForm">
-            <div class="form-group">
-              <label for="currentPassword">Current Password</label>
-              <input id="currentPassword" type="password" required />
-            </div>
-            <div class="form-group">
-              <label for="newAdminPassword">New Password</label>
-              <input id="newAdminPassword" type="password" required minlength="4" />
-              <label style="display:flex;align-items:center;gap:0.4rem;font-weight:400;font-size:0.85rem;margin-top:0.35rem;cursor:pointer;">
-                <input type="checkbox" onchange="const t = this.checked ? 'text' : 'password'; document.getElementById('currentPassword').type = t; document.getElementById('newAdminPassword').type = t;" style="width:auto;" /> Show Password
-              </label>
-            </div>
-            <p id="changePasswordStatus" style="font-size:0.88rem;" hidden></p>
-            <button type="submit" class="btn-primary-full">Update Password</button>
-          </form>
-        </div>
-      </div>
     </section>
 
     <!-- Dashboard View -->
