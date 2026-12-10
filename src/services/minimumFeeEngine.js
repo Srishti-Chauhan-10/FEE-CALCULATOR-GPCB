@@ -55,47 +55,31 @@ export function enforceMinimumFees({
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
 
-  // Total Payable CPCB Fees (E): if A < C then C, else A
-  const minimumCpcbApplied = origCpcb < cpcbMinimumFee;
-  const enforcedCpcbFee = minimumCpcbApplied ? cpcbMinimumFee : origCpcb;
-
-  // Amount after State Discount (B) computed on A (origCpcb)
+  // Discount is applied on originalCpcbFee
   const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
   const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
 
-  // Total Payable GPCB Fees (F): if B < D then D, else B
-  if (calculatedGpcbFee < gpcbMinimumFee) {
-    const effectiveDiscountAmount = roundToTwoDecimals(enforcedCpcbFee - gpcbMinimumFee);
-    return {
-      applicable: true,
-      originalCpcbFee: origCpcb,
-      cpcbMinimumFee,
-      enforcedCpcbFee,
-      configuredDiscountPercentage: pct,
-      configuredDiscountAmount,
-      effectiveDiscountAmount,
-      calculatedGpcbFee,
-      gpcbMinimumFee,
-      finalPayableFee: gpcbMinimumFee,
-      minimumCpcbApplied,
-      minimumGpcbApplied: true,
-      discountSkipped: false,
-    };
-  }
+  // Total Payable CPCB Fees: max(originalCpcbFee, cpcbMinimumFee)
+  const minimumCpcbApplied = origCpcb < cpcbMinimumFee;
+  const enforcedCpcbFee = minimumCpcbApplied ? cpcbMinimumFee : origCpcb;
+
+  // Total Payable GPCB Fees: max(calculatedGpcbFee, gpcbMinimumFee)
+  const minimumGpcbApplied = calculatedGpcbFee < gpcbMinimumFee;
+  const finalPayableFee = minimumGpcbApplied ? gpcbMinimumFee : calculatedGpcbFee;
 
   return {
     applicable: true,
     originalCpcbFee: origCpcb,
     cpcbMinimumFee,
-    enforcedCpcbFee: origCpcb,
+    enforcedCpcbFee,
     configuredDiscountPercentage: pct,
     configuredDiscountAmount,
     effectiveDiscountAmount: configuredDiscountAmount,
     calculatedGpcbFee,
     gpcbMinimumFee,
-    finalPayableFee: calculatedGpcbFee,
-    minimumCpcbApplied: false,
-    minimumGpcbApplied: false,
+    finalPayableFee,
+    minimumCpcbApplied,
+    minimumGpcbApplied,
     discountSkipped: false,
   };
 }
