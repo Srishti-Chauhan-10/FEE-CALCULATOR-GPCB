@@ -12,6 +12,7 @@ import {
 } from './feeUtils.js';
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
 import { enforceMinimumFees } from './minimumFeeEngine.js';
+import { INDUSTRY_SLABS } from '../config/industryConfig.js';
 
 export function calculateLocalBodiesFee(input = {}, options = {}) {
   const errors = {};
@@ -71,9 +72,12 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
     ? roundToTwoDecimals(2 * annualConsentFee)
     : roundToTwoDecimals(annualConsentFee * parsedYears);
 
+  const defaultDiscount = isCte
+    ? (INDUSTRY_SLABS[0]?.cteDiscount?.green ?? 52.6)
+    : slab.discount[projObj.id];
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
-    : slab.discount[projObj.id];
+    : defaultDiscount;
 
   const minResult = enforceMinimumFees({
     activityType: LOCAL_BODIES_ACTIVITY,
