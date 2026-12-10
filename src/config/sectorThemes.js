@@ -40,9 +40,9 @@ export const SECTOR_THEMES = {
   },
   'Local Bodies & Infrastructure Projects': {
     id: 'local-bodies',
-    primary: '#0F766E',
-    secondary: '#5EEAD4',
-    accent: '#F0FDFA',
+    primary: '#3730A3',
+    secondary: '#818CF8',
+    accent: '#EEF2FF',
   },
 };
 
