@@ -47,6 +47,24 @@
         <div id="loginError" class="error-text" hidden></div>
         <button type="submit" class="btn-primary-full">Sign In</button>
       </form>
+      <!-- Change Password Tab -->
+      <div id="tab-password" class="tab-panel">
+        <div class="panel-card" style="max-width:420px;">
+          <h3>Change Admin Password</h3>
+          <form id="changePasswordForm">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input id="currentPassword" type="password" required />
+            </div>
+            <div class="form-group">
+              <label for="newAdminPassword">New Password</label>
+              <input id="newAdminPassword" type="password" required minlength="4" />
+            </div>
+            <p id="changePasswordStatus" style="font-size:0.88rem;" hidden></p>
+            <button type="submit" class="btn-primary-full">Update Password</button>
+          </form>
+        </div>
+      </div>
     </section>
 
     <!-- Dashboard View -->
@@ -61,6 +79,7 @@
         <button class="tab-btn" data-sector="industrial" data-tab="sector">Industrial</button>
         <button class="tab-btn" data-sector="local_bodies" data-tab="sector">Local Bodies</button>
         <button class="tab-btn admin-only" data-tab="excel">Excel Sync</button>
+        <button class="tab-btn" data-tab="password">Change Password</button>
       </nav>
 
       <!-- Overview Tab -->
@@ -188,6 +207,24 @@
               <tbody id="auditTableBody"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+      <!-- Change Password Tab -->
+      <div id="tab-password" class="tab-panel">
+        <div class="panel-card" style="max-width:420px;">
+          <h3>Change Admin Password</h3>
+          <form id="changePasswordForm">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input id="currentPassword" type="password" required />
+            </div>
+            <div class="form-group">
+              <label for="newAdminPassword">New Password</label>
+              <input id="newAdminPassword" type="password" required minlength="4" />
+            </div>
+            <p id="changePasswordStatus" style="font-size:0.88rem;" hidden></p>
+            <button type="submit" class="btn-primary-full">Update Password</button>
+          </form>
         </div>
       </div>
     </section>

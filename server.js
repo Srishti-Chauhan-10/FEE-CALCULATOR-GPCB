@@ -192,6 +192,29 @@ export async function handleRequest(req, res) {
     return;
   }
 
+  if (req.method === 'POST' && url.pathname === '/api/auth/change-password') {
+    const user = await getSessionUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Authentication required.' });
+    try {
+      const body = await readJsonBody(req);
+      const { currentPassword, newPassword } = body;
+      if (!currentPassword || !newPassword || newPassword.length < 4) {
+        return sendJson(res, 400, { ok: false, error: 'Current password and new password (min 4 chars) are required.' });
+      }
+      const bcrypt = (await import('bcryptjs')).default;
+      const { getPool } = await import('./src/db/pool.js');
+      const { rows } = await getPool().query('SELECT password_hash FROM users WHERE id = $1', [user.id]);
+      if (rows.length === 0 || !(await bcrypt.compare(currentPassword, rows[0].password_hash))) {
+        return sendJson(res, 401, { ok: false, error: 'Current password is incorrect.' });
+      }
+      const newHash = await bcrypt.hash(newPassword, 12);
+      await getPool().query('UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [newHash, user.id]);
+      return sendJson(res, 200, { ok: true });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
   if (req.method === 'GET' && url.pathname === '/api/auth/me') {
     if (!isDatabaseConfigured()) {
       sendJson(res, 200, { authenticated: false, databaseConfigured: false });
@@ -464,6 +487,29 @@ export async function handleRequest(req, res) {
     });
     res.end(payload);
     return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/auth/change-password') {
+    const user = await getSessionUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Authentication required.' });
+    try {
+      const body = await readJsonBody(req);
+      const { currentPassword, newPassword } = body;
+      if (!currentPassword || !newPassword || newPassword.length < 4) {
+        return sendJson(res, 400, { ok: false, error: 'Current password and new password (min 4 chars) are required.' });
+      }
+      const bcrypt = (await import('bcryptjs')).default;
+      const { getPool } = await import('./src/db/pool.js');
+      const { rows } = await getPool().query('SELECT password_hash FROM users WHERE id = $1', [user.id]);
+      if (rows.length === 0 || !(await bcrypt.compare(currentPassword, rows[0].password_hash))) {
+        return sendJson(res, 401, { ok: false, error: 'Current password is incorrect.' });
+      }
+      const newHash = await bcrypt.hash(newPassword, 12);
+      await getPool().query('UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [newHash, user.id]);
+      return sendJson(res, 200, { ok: true });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
   }
 
   if (req.method === 'GET' && url.pathname === '/api/auth/me') {

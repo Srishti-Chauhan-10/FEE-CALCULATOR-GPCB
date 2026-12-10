@@ -101,6 +101,8 @@ document.getElementById('adminTabs').addEventListener('click', (e) => {
   } else if (tab === 'excel') {
     document.getElementById('tab-excel').classList.add('active');
     loadExcelStatus();
+  } else if (tab === 'password') {
+    document.getElementById('tab-password').classList.add('active');
   } else if (tab === 'users') {
     document.getElementById('tab-users').classList.add('active');
     loadUsers();
@@ -336,3 +338,26 @@ window.updateAppStatus = async (id, status) => {
   });
   loadApplications();
 };
+
+document.getElementById('changePasswordForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const statusEl = document.getElementById('changePasswordStatus');
+  statusEl.hidden = true;
+  try {
+    await apiFetch('/api/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({
+        currentPassword: document.getElementById('currentPassword').value,
+        newPassword: document.getElementById('newAdminPassword').value,
+      }),
+    });
+    statusEl.textContent = 'Password updated successfully!';
+    statusEl.style.color = '#15803d';
+    statusEl.hidden = false;
+    e.target.reset();
+  } catch (err) {
+    statusEl.textContent = err.message;
+    statusEl.style.color = '#dc2626';
+    statusEl.hidden = false;
+  }
+});
