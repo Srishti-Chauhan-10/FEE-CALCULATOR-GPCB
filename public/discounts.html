@@ -10,7 +10,20 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/main.css?v=7" />
+  <script>
+    document.documentElement.style.visibility = 'hidden';
+    fetch('/api/auth/me')
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.authenticated || !d.user) {
+          window.location.replace('/admin');
+        } else {
+          document.documentElement.style.visibility = '';
+        }
+      })
+      .catch(() => window.location.replace('/admin'));
+  </script>
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
