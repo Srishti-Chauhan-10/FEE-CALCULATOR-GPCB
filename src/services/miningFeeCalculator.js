@@ -27,7 +27,7 @@ function parseCtoYears(raw) {
   let years = NaN;
   if (typeof raw === 'number') years = raw;
   else if (typeof raw === 'string' && /^\d+$/.test(raw.trim())) years = Number(raw.trim());
-  return Number.isInteger(years) && years > 0 ? years : null;
+  return Number.isInteger(years) && years >= 1 && years <= 99 ? years : null;
 }
 
 /** Positive decimal number (no signs / exponents), used for both area and capacity. */
@@ -99,7 +99,7 @@ export function validateMiningInput(input = {}) {
     years = parseCtoYears(input.years);
     if (years === null) {
       errors.years =
-        'Please enter the Number of Years Applied For as a whole number greater than 0.';
+        'Please enter the Number of Years Applied For as a whole number between 1 and 99.';
     }
   }
 
@@ -177,7 +177,7 @@ export function calculateMiningFee(input, options = {}) {
   const minResult = enforceMinimumFees({
     activityType,
     consentTypeCode: consentType.shortCode,
-    category: 'green',
+    category: 'orange',
     years: years || 1,
     originalCpcbFee: rawSubtotal,
     configuredDiscountPercentage: rawDiscount.percent,

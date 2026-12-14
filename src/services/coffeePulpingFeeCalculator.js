@@ -20,7 +20,7 @@ function parseCtoYears(raw) {
   let years = NaN;
   if (typeof raw === 'number') years = raw;
   else if (typeof raw === 'string' && /^\d+$/.test(raw.trim())) years = Number(raw.trim());
-  return Number.isInteger(years) && years > 0 ? years : null;
+  return Number.isInteger(years) && years >= 1 && years <= 99 ? years : null;
 }
 
 export function getPulpingType(raw) {
@@ -50,7 +50,7 @@ export function validateCoffeePulpingInput(input = {}) {
     years = parseCtoYears(input.years);
     if (years === null) {
       errors.years =
-        'Please enter the Number of Years Applied For as a whole number greater than 0.';
+        'Please enter the Number of Years Applied For as a whole number between 1 and 99.';
     }
   }
 

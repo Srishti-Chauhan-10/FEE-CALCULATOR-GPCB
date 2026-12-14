@@ -12,12 +12,17 @@ import {
 import { applyStateDiscount, discountSummaryFields, discountFormatted } from './discountUtils.js';
 import { enforceMinimumFees } from './minimumFeeEngine.js';
 
-export function calculateIndustryProgressiveCF(ciRs, pif) {
+export function calculateIndustryProgressiveCF(ciRs, pif, categoryId = 'green') {
   let baseFee = 0;
   for (const slab of INDUSTRY_SLABS) {
     if (ciRs < slab.maxRs || slab.maxRs === Infinity) {
       const diff = ciRs - slab.minRs;
-      const cf = roundToTwoDecimals(baseFee + diff * slab.sf * pif);
+      let cf = roundToTwoDecimals(baseFee + diff * slab.sf * pif);
+      // ZIP 1 authoritative first-slab annual fee floor by industry category.
+      if (slab.id === 'lt_1_cr') {
+        const minimumAnnual = { green: 5000, orange: 7500, red: 10000 }[categoryId];
+        cf = Math.max(cf, minimumAnnual);
+      }
       return { cf, slab, baseFee };
     }
     baseFee += (slab.maxRs - slab.minRs) * slab.sf * pif;
@@ -50,8 +55,8 @@ export function calculateIndustryFee(input = {}, options = {}) {
   if (yearsRequired) {
     const rawY = input.years;
     const y = typeof rawY === 'number' ? rawY : Number(String(rawY ?? '').trim());
-    if (!Number.isInteger(y) || y <= 0) {
-      errors.years = 'Please enter the Number of Years Applied For as a whole number greater than 0.';
+    if (!Number.isInteger(y) || y < 1 || y > 99) {
+      errors.years = 'Please enter the Number of Years Applied For as a whole number between 1 and 99.';
     } else {
       parsedYears = y;
     }
@@ -67,7 +72,7 @@ export function calculateIndustryFee(input = {}, options = {}) {
     return { valid: false, errors };
   }
 
-  const { cf: annualConsentFee, slab } = calculateIndustryProgressiveCF(ciRs, category.pif);
+  const { cf: annualConsentFee, slab } = calculateIndustryProgressiveCF(ciRs, category.pif, category.id);
   const ciLakhs = roundToTwoDecimals(ciRs / 100000);
 
   const isCte = consentTypeObj.shortCode === 'CTE';

@@ -101,14 +101,6 @@ export function calculateAquaCultureFee(input, options = {}) {
   const { activityType, consentType, leaseholdArea, years, acts } = validation.normalized;
   const slab = getAquaCultureAnnualFeeSlab(leaseholdArea);
 
-  // Fee for this slab is not confirmed in the notification: never guess it.
-  if (slab.annualFee === null || slab.annualFee === undefined) {
-    return {
-      valid: false,
-      pendingConfirmation: true,
-      errors: { leaseholdArea: AQUA_UP_TO_5_HA_PENDING_MESSAGE },
-    };
-  }
 
   const annualConsentFee = roundToTwoDecimals(slab.annualFee);
 

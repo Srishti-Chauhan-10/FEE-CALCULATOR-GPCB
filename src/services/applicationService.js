@@ -66,15 +66,23 @@ async function insertSectorDetails(client, appId, sectorCode, r) {
       ]
     );
   } else if (sectorCode === 'local_bodies') {
+    const isCte = inp.consentTypeCode === 'CTE';
     await client.query(
       `INSERT INTO sector_local_bodies_details (application_id, dg_rating_kva, slab_id, slab_label)
        VALUES ($1, $2, $3, $4)`,
-      [
-        appId,
-        inp.sewageKld,
-        inp.projectTypeId || r.slab.id,
-        `${inp.landOwnershipLabel} | ${inp.projectTypeLabel} | ${r.slab.label}`,
-      ]
+      isCte
+        ? [
+            appId,
+            inp.capitalInvestmentRs,
+            inp.industryCategoryId || r.slab.id,
+            `${inp.industryCategoryLabel} | ₹${inp.capitalInvestmentLakhs} Lakhs | ${r.slab.label}`,
+          ]
+        : [
+            appId,
+            inp.sewageKld,
+            inp.projectTypeId || r.slab.id,
+            `${inp.landOwnershipLabel} | ${inp.projectTypeLabel} | ${r.slab.label}`,
+          ]
     );
   } else if (sectorCode === 'aqua_culture') {
     await client.query(

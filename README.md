@@ -58,3 +58,9 @@ Aqua Culture "Up to 5 hectares": the annual fee is unconfirmed in the notificati
 - **CF = CC × MF × AF × TMF** - MF comes from the mineral, AF from the leasehold area slab, TMF from the type of mining.
 - **CTE Fee = 2 × CF**; **CTO Fee = CF × Number of Years**; both Acts = 2× multiplier; State Discount applies to the subtotal.
 - All factors (and the mineral list) live in `src/config/miningConfig.js`. The GPCB table's "minimum Rs. 10,000 per annum" is available as `MINING_MIN_ANNUAL_FEE` (set to 0 = not applied).
+
+## Calculation logic transfer (ZIP 1 → ZIP 2)
+
+The calculation services/configuration have been updated against the rules in ZIP 1 while retaining this project's existing Node.js structure and public UI files. See `CALCULATION_TRANSFER_REPORT.md` for the modified-file list, rule summary, verification results, and known integration gaps.
+
+Important: this is a calculation-logic integration pass, not a claim that every ZIP 1 administrative/database capability has been recreated. In particular, ZIP 1's live authority minimum-fee matrix and Local Bodies CTE capital-investment workflow do not have equivalent database/admin/input support in this ZIP 2 project. Those differences are explicitly documented in the report and must be resolved before treating this package as production-ready or fully accepted.

@@ -62,27 +62,27 @@ export const CONSENT_ACTS = [
 export const DG_SET_FEE_SLABS = [
   {
     id: 'upto_250',
-    label: 'Up to 250 KVA',
+    label: 'Below 250 KVA',
     annualFee: 0,
-    matches: (kva) => kva > 0 && kva <= 250,
+    matches: (kva) => kva > 0 && kva < 250,
   },
   {
     id: 'above_250_below_500',
-    label: 'Above 250 and below 500 KVA',
+    label: '250 to below 500 KVA',
     annualFee: 1000,
-    matches: (kva) => kva > 250 && kva < 500,
+    matches: (kva) => kva >= 250 && kva < 500,
   },
   {
     id: '500_to_1_mva',
-    label: '500 KVA to 1 MVA (inclusive)',
+    label: '500 to below 1000 KVA',
     annualFee: 2000,
-    matches: (kva) => kva >= 500 && kva <= 1000,
+    matches: (kva) => kva >= 500 && kva < 1000,
   },
   {
     id: 'above_1_mva',
-    label: 'Above 1 MVA',
+    label: '1000 KVA and above',
     annualFee: 5000,
-    matches: (kva) => kva > 1000,
+    matches: (kva) => kva >= 1000,
   },
 ];
 

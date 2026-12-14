@@ -337,6 +337,10 @@ function applyFormContext() {
   const mining = kind === 'mining';
   const industry = kind === 'industry';
   const localBodies = kind === 'local_bodies';
+  const isCte = Boolean(elements.consentType.value) && !isYearsApplicable(elements.consentType.value);
+  const localBodiesCte = localBodies && isCte;
+  const localBodiesCto = localBodies && !isCte;
+  const useCapitalInputs = industry || localBodiesCte;
   const noSectorSelected = !elements.activityType.value;
   document.querySelector('.slab-reference')?.classList.toggle('hidden', noSectorSelected);
   elements.dgGroup.classList.toggle('hidden', noSectorSelected || aqua || coffee || mining || industry || localBodies);
@@ -345,21 +349,31 @@ function applyFormContext() {
   elements.mineralGroup.classList.toggle('hidden', !mining);
   elements.capacityGroup.classList.toggle('hidden', !mining);
   elements.miningTypeGroup.classList.toggle('hidden', !mining);
-  document.querySelector('[data-field="capitalInvestmentRs"]')?.classList.toggle('hidden', !industry);
-  document.querySelector('[data-field="capitalInvestmentLakhs"]')?.classList.toggle('hidden', !industry);
-  document.querySelector('[data-field="industryCategory"]')?.classList.toggle('hidden', !industry);
-  document.querySelector('[data-field="landOwnership"]')?.classList.toggle('hidden', !localBodies);
-  document.querySelector('[data-field="projectType"]')?.classList.toggle('hidden', !localBodies);
-  document.querySelector('[data-field="sewageKld"]')?.classList.toggle('hidden', !localBodies);
+  document.querySelector('[data-field="capitalInvestmentRs"]')?.classList.toggle('hidden', !useCapitalInputs);
+  document.querySelector('[data-field="capitalInvestmentLakhs"]')?.classList.toggle('hidden', !useCapitalInputs);
+  document.querySelector('[data-field="industryCategory"]')?.classList.toggle('hidden', !useCapitalInputs);
+  document.querySelector('[data-field="landOwnership"]')?.classList.toggle('hidden', !localBodiesCto);
+  document.querySelector('[data-field="projectType"]')?.classList.toggle('hidden', !localBodiesCto);
+  document.querySelector('[data-field="sewageKld"]')?.classList.toggle('hidden', !localBodiesCto);
   elements.dgRatingKva.required = kind === 'dg';
   elements.leaseholdArea.required = aqua || mining;
   elements.pulpingType.required = coffee;
   elements.mineral.required = mining;
   elements.consentedCapacity.required = mining;
   elements.miningType.required = mining;
-  ['dgRatingKva', 'leaseholdArea', 'pulpingType', 'mineral', 'consentedCapacity', 'miningType'].forEach(
-    clearFieldError
-  );
+  [
+    'dgRatingKva',
+    'leaseholdArea',
+    'pulpingType',
+    'mineral',
+    'consentedCapacity',
+    'miningType',
+    'capitalInvestmentRs',
+    'industryCategory',
+    'landOwnership',
+    'projectType',
+    'sewageKld',
+  ].forEach(clearFieldError);
 
   // CTE: the number of years is not applicable (hidden). CTO: years is the input.
   const showYears = isYearsApplicable(elements.consentType.value);
@@ -379,9 +393,11 @@ function applyFormContext() {
   // Sector-specific wording and fee schedule
   const text = SECTOR_TEXT[kind];
   elements.sectorBadgeText.textContent = text.badge;
-  elements.formDescription.textContent = text.form;
+  elements.formDescription.textContent = localBodiesCte
+    ? 'Enter your capital investment, industry category, consent type (CTE), and applicable environmental acts.'
+    : text.form;
   elements.slabSummaryText.textContent = text.slabSummary;
-  elements.slabThLabel.textContent = text.slabLabel;
+  elements.slabThLabel.textContent = localBodiesCte ? 'Capital Investment' : text.slabLabel;
   if (elements.slabThValue) elements.slabThValue.textContent = mining ? 'Factor' : 'Annual CF';
   if (mining && state.mining) {
     renderMiningReference();
@@ -427,6 +443,11 @@ function clearAllErrors() {
     'mineral',
     'consentedCapacity',
     'miningType',
+    'capitalInvestmentRs',
+    'industryCategory',
+    'landOwnership',
+    'projectType',
+    'sewageKld',
     'years',
     'acts',
   ].forEach(clearFieldError);
@@ -455,6 +476,9 @@ function showErrors(errors) {
 
 function collectPayload() {
   const kind = sectorKind();
+  const isCte = Boolean(elements.consentType.value) && !isYearsApplicable(elements.consentType.value);
+  const useCapitalInputs = kind === 'industry' || (kind === 'local_bodies' && isCte);
+  const useLocalBodiesCto = kind === 'local_bodies' && !isCte;
   return {
     activityType: elements.activityType.value,
     consentType: elements.consentType.value,
@@ -465,11 +489,11 @@ function collectPayload() {
     mineral: kind === 'mining' ? elements.mineral.value : undefined,
     consentedCapacity: kind === 'mining' ? elements.consentedCapacity.value : undefined,
     miningType: kind === 'mining' ? elements.miningType.value : undefined,
-    capitalInvestmentRs: kind === 'industry' ? document.getElementById('capitalInvestmentRs')?.value : undefined,
-    industryCategory: kind === 'industry' ? document.getElementById('industryCategory')?.value : undefined,
-    landOwnership: kind === 'local_bodies' ? document.getElementById('landOwnership')?.value : undefined,
-    projectType: kind === 'local_bodies' ? document.getElementById('projectType')?.value : undefined,
-    sewageKld: kind === 'local_bodies' ? document.getElementById('sewageKld')?.value : undefined,
+    capitalInvestmentRs: useCapitalInputs ? document.getElementById('capitalInvestmentRs')?.value : undefined,
+    industryCategory: useCapitalInputs ? document.getElementById('industryCategory')?.value : undefined,
+    landOwnership: useLocalBodiesCto ? document.getElementById('landOwnership')?.value : undefined,
+    projectType: useLocalBodiesCto ? document.getElementById('projectType')?.value : undefined,
+    sewageKld: useLocalBodiesCto ? document.getElementById('sewageKld')?.value : undefined,
     // CTE: years not applicable -> not sent at all.
     years: isYearsApplicable(elements.consentType.value) ? elements.years.value : undefined,
     acts: {
@@ -492,8 +516,9 @@ function validateClientInputs(payload) {
 
   const kind = sectorKind(payload.activityType);
   const aqua = kind === 'aqua';
+  const isCte = Boolean(payload.consentType) && !isYearsApplicable(payload.consentType);
 
-  if (kind === 'industry') {
+  if (kind === 'industry' || (kind === 'local_bodies' && isCte)) {
     const ci = Number(payload.capitalInvestmentRs);
     if (!Number.isFinite(ci) || ci <= 0) {
       errors.capitalInvestmentRs = 'Please enter a valid positive Capital Investment in Rs.';

@@ -22,7 +22,7 @@ export const CTE_MINIMUM_FEES = {
   gpcb: { green: 2500, orange: 2500, red: 2500 },
 };
 
-/** CTO (CCA) minimum fees are PER YEAR. */
+/** CTO minimums are fixed values in ZIP 1; consent duration does not multiply them. */
 export const CTO_ANNUAL_MINIMUM_FEES = {
   cpcb: { green: 10000, orange: 15000, red: 20000 },
   gpcb: { green: 6875, orange: 9750, red: 12500 },
@@ -50,10 +50,9 @@ export function getMinimumFeesForSector({ activityType, consentTypeCode, categor
     };
   }
 
-  const yrs = Number.isInteger(years) && years > 0 ? years : 1;
   return {
     applicable: true,
-    cpcbMinimumFee: CTO_ANNUAL_MINIMUM_FEES.cpcb[cat] * yrs,
-    gpcbMinimumFee: CTO_ANNUAL_MINIMUM_FEES.gpcb[cat] * yrs,
+    cpcbMinimumFee: CTO_ANNUAL_MINIMUM_FEES.cpcb[cat],
+    gpcbMinimumFee: CTO_ANNUAL_MINIMUM_FEES.gpcb[cat],
   };
 }

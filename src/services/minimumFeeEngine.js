@@ -2,24 +2,10 @@ import { getMinimumFeesForSector } from '../config/minimumFeeConfig.js';
 import { roundToTwoDecimals } from './feeUtils.js';
 
 /**
- * Centralized CPCB & GPCB Minimum Fee Enforcement Engine.
- *
- * Priority Rules:
- * 1. If originalCpcbFee < cpcbMinimumFee:
- *    - enforcedCpcbFee = cpcbMinimumFee
- *    - discountSkipped = true, effectiveDiscountAmount = 0
- *    - finalPayableFee = cpcbMinimumFee
- *    - minimumCpcbApplied = true, minimumGpcbApplied = false
- * 2. Else (originalCpcbFee >= cpcbMinimumFee):
- *    - enforcedCpcbFee = originalCpcbFee
- *    - Apply configuredDiscountPercentage -> calculatedGpcbFee
- *    - If calculatedGpcbFee < gpcbMinimumFee:
- *        finalPayableFee = gpcbMinimumFee
- *        effectiveDiscountAmount = roundToTwoDecimals(enforcedCpcbFee - gpcbMinimumFee)
- *        minimumGpcbApplied = true
- *      Else:
- *        finalPayableFee = calculatedGpcbFee
- *        effectiveDiscountAmount = configuredDiscountAmount
+ * ZIP 1 authoritative minimum-fee rule.
+ * CPCB minimum is an independent floor on the gross amount; GPCB minimum is an
+ * independent floor on the amount after State Discount. Neither floor is added
+ * to the other, and CTO duration does not multiply either configured minimum.
  */
 export function enforceMinimumFees({
   activityType,
@@ -30,23 +16,24 @@ export function enforceMinimumFees({
   configuredDiscountPercentage = 0,
 }) {
   const minInfo = getMinimumFeesForSector({ activityType, consentTypeCode, category, years });
-  const origCpcb = roundToTwoDecimals(originalCpcbFee);
+  const original = roundToTwoDecimals(originalCpcbFee);
   const pct = Number.isFinite(configuredDiscountPercentage) ? configuredDiscountPercentage : 0;
+  // ZIP 1 rounds State Discount to whole rupees using half-up rounding.
+  const configuredDiscountAmount = Math.floor((original * pct) / 100 + 0.5);
+  const calculatedGpcbFee = roundToTwoDecimals(original - configuredDiscountAmount);
 
   if (!minInfo.applicable) {
-    const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
-    const finalPayableFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
     return {
       applicable: false,
-      originalCpcbFee: origCpcb,
+      originalCpcbFee: original,
       cpcbMinimumFee: null,
-      enforcedCpcbFee: origCpcb,
+      enforcedCpcbFee: original,
       configuredDiscountPercentage: pct,
       configuredDiscountAmount,
       effectiveDiscountAmount: configuredDiscountAmount,
-      calculatedGpcbFee: finalPayableFee,
+      calculatedGpcbFee,
       gpcbMinimumFee: null,
-      finalPayableFee,
+      finalPayableFee: calculatedGpcbFee,
       minimumCpcbApplied: false,
       minimumGpcbApplied: false,
       discountSkipped: false,
@@ -54,77 +41,21 @@ export function enforceMinimumFees({
   }
 
   const { cpcbMinimumFee, gpcbMinimumFee } = minInfo;
-
-  // Condition 1: Calculated Fees < Minimum CPCB Fees
-  if (origCpcb < cpcbMinimumFee) {
-    const enforcedCpcbFee = cpcbMinimumFee;
-
-    // Independently check Calculated Fees < Minimum GPCB Fees
-    if (origCpcb < gpcbMinimumFee) {
-      return {
-        applicable: true,
-        originalCpcbFee: origCpcb,
-        cpcbMinimumFee,
-        enforcedCpcbFee,
-        configuredDiscountPercentage: pct,
-        configuredDiscountAmount: 0,
-        effectiveDiscountAmount: 0,
-        calculatedGpcbFee: gpcbMinimumFee,
-        gpcbMinimumFee,
-        finalPayableFee: gpcbMinimumFee,
-        minimumCpcbApplied: true,
-        minimumGpcbApplied: true,
-        discountSkipped: true,
-      };
-    }
-
-    // Calculated Fees >= Minimum GPCB Fees: apply state discount to Calculated Fees
-    const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
-    const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
-    const minimumGpcbApplied = calculatedGpcbFee < gpcbMinimumFee;
-    const finalPayableFee = minimumGpcbApplied ? gpcbMinimumFee : calculatedGpcbFee;
-    const effectiveDiscountAmount = minimumGpcbApplied
-      ? roundToTwoDecimals(origCpcb - gpcbMinimumFee)
-      : configuredDiscountAmount;
-
-    return {
-      applicable: true,
-      originalCpcbFee: origCpcb,
-      cpcbMinimumFee,
-      enforcedCpcbFee,
-      configuredDiscountPercentage: pct,
-      configuredDiscountAmount,
-      effectiveDiscountAmount,
-      calculatedGpcbFee,
-      gpcbMinimumFee,
-      finalPayableFee,
-      minimumCpcbApplied: true,
-      minimumGpcbApplied,
-      discountSkipped: false,
-    };
-  }
-
-  // Condition 2: Calculated Fees >= Minimum CPCB Fees
-  const configuredDiscountAmount = roundToTwoDecimals((origCpcb * pct) / 100);
-  const calculatedGpcbFee = roundToTwoDecimals(origCpcb - configuredDiscountAmount);
+  const minimumCpcbApplied = original < cpcbMinimumFee;
   const minimumGpcbApplied = calculatedGpcbFee < gpcbMinimumFee;
-  const finalPayableFee = minimumGpcbApplied ? gpcbMinimumFee : calculatedGpcbFee;
-  const effectiveDiscountAmount = minimumGpcbApplied
-    ? roundToTwoDecimals(origCpcb - gpcbMinimumFee)
-    : configuredDiscountAmount;
 
   return {
     applicable: true,
-    originalCpcbFee: origCpcb,
+    originalCpcbFee: original,
     cpcbMinimumFee,
-    enforcedCpcbFee: origCpcb,
+    enforcedCpcbFee: Math.max(original, cpcbMinimumFee),
     configuredDiscountPercentage: pct,
     configuredDiscountAmount,
-    effectiveDiscountAmount,
+    effectiveDiscountAmount: configuredDiscountAmount,
     calculatedGpcbFee,
     gpcbMinimumFee,
-    finalPayableFee,
-    minimumCpcbApplied: false,
+    finalPayableFee: Math.max(calculatedGpcbFee, gpcbMinimumFee),
+    minimumCpcbApplied,
     minimumGpcbApplied,
     discountSkipped: false,
   };

@@ -24,7 +24,7 @@ import { applyStateDiscount, discountSummaryFields, discountFormatted } from './
 export { roundToTwoDecimals, formatINR, resolveConsentType };
 
 /**
- * Parses "Number of Years Applied For": any positive whole number (no upper limit).
+ * Parses "Number of Years Applied For": a whole number between 1 and 99.
  * Accepts integer numbers or plain digit strings; rejects decimals, signs, exponents, blanks.
  * @param {unknown} rawYears
  * @returns {number | null} the whole number of years, or null when invalid
@@ -36,7 +36,7 @@ export function parseWholeYears(rawYears) {
   } else if (typeof rawYears === 'string' && /^\d+$/.test(rawYears.trim())) {
     parsed = Number(rawYears.trim());
   }
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+  return Number.isInteger(parsed) && parsed >= 1 && parsed <= 99 ? parsed : null;
 }
 
 /**
@@ -104,7 +104,7 @@ export function validateCalculatorInput(input = {}) {
     parsedYears = parseWholeYears(input.years);
     if (parsedYears === null) {
       errors.years =
-        'Please enter the Number of Years Applied For as a whole number greater than 0.';
+        'Please enter the Number of Years Applied For as a whole number between 1 and 99.';
     }
   }
 

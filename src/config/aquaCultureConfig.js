@@ -12,15 +12,12 @@
 export const AQUA_CULTURE_ACTIVITY = 'Aqua Culture Activities';
 
 /**
- * UNCONFIRMED: the notification shows a dash ("–") for "Up to 5 hectares".
- * It is deliberately NOT treated as zero. While this is `null`, any leasehold area
- * up to 5 ha returns a "pending confirmation" response and no fee is calculated.
- * Once GPCB confirms the amount, set it here (e.g. 0 or an amount) and nothing else changes.
+ * Authoritative ZIP 1 rule: leasehold area up to and including 5 hectares has a zero annual fee.
  */
-export const AQUA_UP_TO_5_HA_ANNUAL_FEE = null;
+export const AQUA_UP_TO_5_HA_ANNUAL_FEE = 0;
 
 /** CTO "Number of Years" accepts whole numbers in this inclusive range. */
-export const AQUA_CTO_MIN_YEARS = 0;
+export const AQUA_CTO_MIN_YEARS = 1;
 export const AQUA_CTO_MAX_YEARS = 99;
 
 /**
