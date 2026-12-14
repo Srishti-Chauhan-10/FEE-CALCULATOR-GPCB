@@ -107,11 +107,13 @@ function renderSlabReference(slabs) {
 
     const tdFee = document.createElement('td');
     tdFee.textContent =
-      slab.annualFee === null
-        ? '– (to be confirmed)'
-        : slab.annualFee === 0
-          ? '₹0 / No fee'
-          : formatCurrency(slab.annualFee);
+      slab.displayValue !== undefined
+        ? String(slab.displayValue)
+        : slab.annualFee === null
+          ? '– (to be confirmed)'
+          : slab.annualFee === 0
+            ? '₹0 / No fee'
+            : formatCurrency(slab.annualFee);
 
     tr.append(tdLabel, tdFee);
     elements.slabReferenceBody.appendChild(tr);
@@ -129,6 +131,8 @@ async function loadCalculatorConfig() {
   state.aqua = config.aquaCulture || null;
   state.coffee = config.coffeePulping || null;
   state.mining = config.mining || null;
+  state.industry = config.industry || null;
+  state.localBodies = config.localBodies || null;
   state.themes = config.sectorThemes || null;
 
   const preferredOrder = [
@@ -398,7 +402,15 @@ function applyFormContext() {
     : text.form;
   elements.slabSummaryText.textContent = text.slabSummary;
   elements.slabThLabel.textContent = localBodiesCte ? 'Capital Investment' : text.slabLabel;
-  if (elements.slabThValue) elements.slabThValue.textContent = mining ? 'Factor' : 'Annual CF';
+  if (elements.slabThValue) {
+    elements.slabThValue.textContent = mining
+      ? 'Factor'
+      : useCapitalInputs
+        ? 'Scale Factor'
+        : localBodiesCto
+          ? 'Schedule'
+          : 'Annual CF';
+  }
   if (mining && state.mining) {
     renderMiningReference();
   } else if (aqua && state.aqua) {
@@ -408,6 +420,20 @@ function applyFormContext() {
       state.coffee.pulpingTypes.map((t) => ({
         label: `${t.label} (PF ${t.factor.toFixed(2)})`,
         annualFee: t.annualFee,
+      }))
+    );
+  } else if (useCapitalInputs && state.industry) {
+    renderSlabReference(
+      state.industry.slabs.map((s) => ({
+        label: s.label,
+        displayValue: `${(s.sf * 100).toFixed(3)}%`,
+      }))
+    );
+  } else if (localBodiesCto && state.localBodies) {
+    renderSlabReference(
+      state.localBodies.slabs.map((s) => ({
+        label: s.label,
+        displayValue: 'STP Matrix',
       }))
     );
   } else {
