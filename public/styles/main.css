@@ -1794,3 +1794,70 @@ td.cat-red:hover {
     font-size: 0.84rem;
   }
 }
+
+/* ==========================================================================
+   PREMIUM 3D GLASSMORPHISM SYSTEM (v9)
+   ========================================================================== */
+
+body {
+  background-color: color-mix(in srgb, var(--t-accent) 45%, #d6e0ec);
+  background-image:
+    radial-gradient(880px 520px at 8% 4%, color-mix(in srgb, var(--t-primary) 30%, transparent) 0%, transparent 62%),
+    radial-gradient(820px 500px at 96% 8%, color-mix(in srgb, var(--t-secondary) 42%, transparent) 0%, transparent 60%),
+    radial-gradient(760px 520px at 88% 65%, color-mix(in srgb, var(--t-primary) 22%, transparent) 0%, transparent 64%),
+    radial-gradient(900px 560px at 4% 88%, color-mix(in srgb, var(--t-secondary) 36%, transparent) 0%, transparent 64%),
+    linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 45%, #dce5f0) 0%, color-mix(in srgb, var(--t-accent) 75%, #cfdbe8) 100%) !important;
+  background-attachment: fixed;
+}
+
+.topbar,
+.top-banner {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--forest-900) 10%, transparent) !important;
+}
+
+.card,
+.panel-card,
+.summary-card,
+.slab-reference,
+.login-card,
+.stat-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    color-mix(in srgb, var(--t-primary) 10%, rgba(255, 255, 255, 0.36)) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.86) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 20px 50px color-mix(in srgb, var(--forest-900) 14%, transparent),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.32) !important;
+}
+
+.data-table th,
+.data-table td,
+.breakup-table th,
+.breakup-table td,
+.discount-table th,
+.discount-table td {
+  border-right: 1px solid color-mix(in srgb, var(--t-primary) 12%, rgba(255, 255, 255, 0.65));
+}
+
+.data-table th:last-child,
+.data-table td:last-child,
+.breakup-table th:last-child,
+.breakup-table td:last-child,
+.discount-table th:last-child,
+.discount-table td:last-child {
+  border-right: none;
+}
