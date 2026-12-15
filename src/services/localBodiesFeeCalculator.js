@@ -81,8 +81,9 @@ export function calculateLocalBodiesFee(input = {}, options = {}) {
   const perActFee = isCte ? roundToTwoDecimals(2 * annualConsentFee) : roundToTwoDecimals(annualConsentFee * parsedYears);
   const rawSubtotal = roundToTwoDecimals(perActFee * ((waterAct ? 1 : 0) + (airAct ? 1 : 0)));
 
+  const cat = String(input.industryCategory || 'green').toLowerCase();
   const defaultDiscount = isCte
-    ? (INDUSTRY_SLABS[0]?.cteDiscount?.green ?? 52.6)
+    ? (INDUSTRY_SLABS[0]?.cteDiscount?.[cat] ?? INDUSTRY_SLABS[0]?.cteDiscount?.green ?? 52.6)
     : slab.discount[projObj.id];
   const discountPercent = Number.isFinite(options.discountPercent)
     ? options.discountPercent
