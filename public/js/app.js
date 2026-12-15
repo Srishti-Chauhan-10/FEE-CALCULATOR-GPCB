@@ -346,6 +346,10 @@ function applyFormContext() {
   const localBodiesCto = localBodies && !isCte;
   const useCapitalInputs = industry || localBodiesCte;
   const noSectorSelected = !elements.activityType.value;
+  document.querySelector('[data-field="consentType"]')?.classList.toggle('hidden', noSectorSelected);
+  if (elements.consentType) {
+    elements.consentType.required = !noSectorSelected;
+  }
   document.querySelector('.slab-reference')?.classList.toggle('hidden', noSectorSelected);
   elements.dgGroup.classList.toggle('hidden', noSectorSelected || aqua || coffee || mining || industry || localBodies);
   elements.areaGroup.classList.toggle('hidden', !(aqua || mining));
