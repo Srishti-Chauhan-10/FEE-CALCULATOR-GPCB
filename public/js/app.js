@@ -380,7 +380,8 @@ function applyFormContext() {
   ].forEach(clearFieldError);
 
   // CTE: the number of years is not applicable (hidden). CTO: years is the input.
-  const showYears = isYearsApplicable(elements.consentType.value);
+  // Also hide years when no activity is selected yet.
+  const showYears = !noSectorSelected && isYearsApplicable(elements.consentType.value);
   elements.yearsGroup.classList.toggle('hidden', !showYears);
   elements.years.required = showYears;
   if (aqua) {
