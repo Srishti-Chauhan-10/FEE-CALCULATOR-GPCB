@@ -1861,3 +1861,55 @@ body {
 .discount-table td:last-child {
   border-right: none;
 }
+
+/* ==========================================================================
+   STRONG TABLE GRID LINES & SEPARATED CATEGORY GLASS CELLS (v10)
+   ========================================================================== */
+
+.data-table,
+.breakup-table,
+.discount-table,
+.slab-table {
+  border: 1.5px solid color-mix(in srgb, var(--t-primary) 20%, rgba(255, 255, 255, 0.85)) !important;
+}
+
+.data-table th,
+.data-table td,
+.breakup-table th,
+.breakup-table td,
+.discount-table th,
+.discount-table td {
+  border-right: 1px solid color-mix(in srgb, var(--t-primary) 16%, rgba(15, 34, 58, 0.12)) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-primary) 16%, rgba(15, 34, 58, 0.12)) !important;
+}
+
+/* Distinct, non-blending Green / Orange / Red category columns in Discounts & Minimum Fees */
+#ind-cca-table td:nth-child(2),
+#ind-cte-table td:nth-child(2),
+table th.cat-green,
+table td.cat-green {
+  background: rgba(22, 163, 74, 0.14) !important;
+  border-left: 2px solid rgba(22, 163, 74, 0.45) !important;
+  border-right: 2px solid rgba(22, 163, 74, 0.45) !important;
+  color: #14532d !important;
+}
+
+#ind-cca-table td:nth-child(3),
+#ind-cte-table td:nth-child(3),
+table th.cat-orange,
+table td.cat-orange {
+  background: rgba(234, 88, 12, 0.14) !important;
+  border-left: 2px solid rgba(234, 88, 12, 0.45) !important;
+  border-right: 2px solid rgba(234, 88, 12, 0.45) !important;
+  color: #7c2d12 !important;
+}
+
+#ind-cca-table td:nth-child(4),
+#ind-cte-table td:nth-child(4),
+table th.cat-red,
+table td.cat-red {
+  background: rgba(220, 38, 38, 0.14) !important;
+  border-left: 2px solid rgba(220, 38, 38, 0.45) !important;
+  border-right: 2px solid rgba(220, 38, 38, 0.45) !important;
+  color: #7f1d1d !important;
+}
