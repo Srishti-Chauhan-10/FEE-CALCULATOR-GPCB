@@ -1684,3 +1684,113 @@ textarea {
   border-left: 3px solid var(--t-primary);
   border-radius: 8px;
 }
+
+/* ==========================================================================
+   WEBSITE-WIDE GLASSMORPHISM TABLES & INDUSTRY CATEGORY GLASS THEMES
+   ========================================================================== */
+
+.data-table,
+.breakup-table,
+.discount-table,
+.slab-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.data-table th,
+.data-table td,
+.breakup-table th,
+.breakup-table td,
+.discount-table th,
+.discount-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-primary) 10%, rgba(255, 255, 255, 0.6));
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.data-table thead th,
+.breakup-table thead th,
+.discount-table thead th {
+  background: color-mix(in srgb, var(--t-primary) 10%, rgba(255, 255, 255, 0.78));
+  color: var(--forest-900);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.data-table tbody tr,
+.breakup-table tbody tr,
+.discount-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.data-table tbody tr:hover,
+.breakup-table tbody tr:hover,
+.discount-table tbody tr:hover {
+  background: color-mix(in srgb, var(--t-primary) 5%, rgba(255, 255, 255, 0.65));
+}
+
+/* Industry Category Glass Themes (Green / Orange / Red) */
+.cat-green,
+th.cat-green,
+td.cat-green {
+  background: rgba(22, 163, 74, 0.12) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(22, 163, 74, 0.28) !important;
+  color: #14532d !important;
+}
+
+.cat-green:hover,
+td.cat-green:hover {
+  background: rgba(22, 163, 74, 0.18) !important;
+}
+
+.cat-orange,
+th.cat-orange,
+td.cat-orange {
+  background: rgba(234, 88, 12, 0.12) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(234, 88, 12, 0.28) !important;
+  color: #7c2d12 !important;
+}
+
+.cat-orange:hover,
+td.cat-orange:hover {
+  background: rgba(234, 88, 12, 0.18) !important;
+}
+
+.cat-red,
+th.cat-red,
+td.cat-red {
+  background: rgba(220, 38, 38, 0.12) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(220, 38, 38, 0.28) !important;
+  color: #7f1d1d !important;
+}
+
+.cat-red:hover,
+td.cat-red:hover {
+  background: rgba(220, 38, 38, 0.18) !important;
+}
+
+@media (max-width: 768px) {
+  .data-table th,
+  .data-table td,
+  .breakup-table th,
+  .breakup-table td {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.84rem;
+  }
+}
